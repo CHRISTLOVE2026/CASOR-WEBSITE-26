@@ -1,0 +1,699 @@
+<!-- =========================================
+ADD THIS BEFORE <script src="js/app.js"></script>
+</body>
+========================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Form | CASOR Nigeria</title>
+<style>
+  :root{
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #10243a;
+    --accent-light: #e8eef5;
+    --border: #e2e8f0;
+    --radius: 16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: linear-gradient(135deg, #f4f7fa 0%, #e8edf3 100%);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+  .container img{max-width:100%;height:auto;object-fit:cover;}
+  .container .profile-image,.container img.executive-photo{width:160px;height:160px;display:block;margin:0 auto 16px;border-radius:50%;object-fit:cover;object-position:center;}
+  .container .logo-image{width:88px;height:88px;display:block;margin:0 auto 16px;object-fit:contain;border-radius:0;}
+
+  .container{max-width: 1000px;margin: 0 auto;}
+  .hero{text-align: center;margin-bottom: 40px;}
+  .hero h1{font-size: 2.2rem;font-weight: 800;color: #10243a;}
+  .hero p{font-size: 1.05rem;color: var(--muted);margin-top: 10px;}
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    border:1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 40px;
+  }
+  form{display: grid;gap: 24px;}
+  fieldset{
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  legend{
+    font-weight: 600;
+    padding: 0 8px;
+    color: var(--accent);
+  }
+  .grid-2{display: grid;grid-template-columns: 1fr 1fr;gap: 20px;}
+  .grid-3{display: grid;grid-template-columns: 1fr 1fr 1fr;gap: 20px;}
+  label{
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  input, select, textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+  textarea{resize: vertical; min-height: 80px;}
+  .checkbox{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+  .checkbox input{width: auto; margin-top: 4px;}
+  .btn{
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn:hover{background:#1b3b59;}
+  .note{font-size: 0.9rem;color: var(--muted);text-align: center;}
+  fieldset{background:#fff} legend{color:#9a7129}.card{max-width:100%;}
+  .member-nav{max-width:1100px;margin:0 auto 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.member-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#10243a;font-weight:850}.member-nav img{width:48px;height:48px;object-fit:contain}.member-nav div{display:flex;gap:16px;flex-wrap:wrap}.member-nav a{color:#10243a;text-decoration:none;font-weight:700;font-size:13px}.member-nav a:hover{color:#9a7129}
+  @media(max-width: 768px){
+    .grid-2,.grid-3{grid-template-columns: 1fr;}
+    .card{padding: 24px;}
+    .hero h1{font-size: 1.8rem;}
+  }
+
+/* =========================================
+LOADER
+========================================= */
+
+.form-loader{
+
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+backdrop-filter:blur(8px);
+
+}
+
+.form-loader.active{
+display:flex;
+}
+
+.loader-box{
+
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:300px;
+
+}
+
+.loader-spinner{
+
+width:60px;
+height:60px;
+border-radius:50%;
+border:5px solid #e2e8f0;
+border-top:5px solid #2563eb;
+margin:auto;
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+.loader-text{
+margin-top:20px;
+font-weight:600;
+color:#1e293b;
+}
+
+.success-message,
+.error-message{
+
+padding:15px;
+border-radius:12px;
+margin-top:20px;
+display:none;
+font-weight:600;
+
+}
+
+.success-message{
+
+background:#dcfce7;
+color:#166534;
+border:1px solid #86efac;
+
+}
+
+.error-message{
+
+background:#fee2e2;
+color:#991b1b;
+border:1px solid #fca5a5;
+
+}
+
+.btn:disabled{
+
+opacity:.7;
+cursor:not-allowed;
+
+}
+
+
+</style>
+</head>
+<body>
+<nav class="member-nav"><a class="brand" href="index.html"><img src="images/casor-logo.jpg" alt="CASOR Logo"><span>CASOR NIGERIA</span></a><div><a href="index.html">Home</a><a href="account.html">Member Account / Sign in</a><a href="events.html">Events</a><a href="Mins.html">Leadership</a></div></nav>
+
+<div class="container">
+  
+  <div class="hero">
+    <img src="images/casor-logo.jpg" alt="CASOR Logo">
+    <h2>CASOR Nigeria Membership and Registration Form</h2>
+    <p>Fill this form to apply for membership. We’re excited to have you with us.</p>
+  </div>
+
+  <div class="card">
+    <form action="/submit-membership" method="POST" enctype="multipart/form-data">
+      
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="grid-2">
+          <div>
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" required>
+          </div>
+          
+          <div class="input-group">
+            <label>i will attend the zonal conference</label>
+            
+            <select required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="conference">conference</label>
+            <option type="option" id="conference" name="conference" required>
+          </div>
+          
+          
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        <!--
+          <div>
+            <label for="language">Language / Tribe</label>
+            <input type="text" id="language" name="language">
+          </div>
+          <div>
+            <label for="state">State of Origin</label>
+            <input type="text" id="state" name="state">
+          </div>
+          <div>
+            <label for="contact">Contact Info</label>
+            <input type="tel" id="contact" name="contact">
+          </div>
+          -->
+        </div>
+        <div>
+          <label for="homeaddress">Home Address</label>
+          <textarea id="homeaddress" name="homeaddress"></textarea>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Location & Chapter</legend>
+        <div class="grid-3">
+          <div>
+            <label for="zone">Zone</label>
+            <input type="text" id="zone" name="zone">
+          </div>
+          <div>
+            <label for="subzone">Sub-Zone</label>
+            <input type="text" id="subzone" name="subzone">
+          </div>
+          <div>
+            <label for="school">School / Chapter</label>
+            <input type="text" id="school" name="school">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="course">Course of Study</label>
+            <input type="text" id="course" name="course">
+          </div>
+          <div>
+            <label for="level">Level</label>
+            <input type="text" id="level" name="level">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="serving">Are you currently serving in your Chapter?</label>
+            <select id="serving" name="serving">
+              <option value="">Select</option>
+              <option>Yes</option><option>No</option>
+            </select>
+          </div>
+          <div>
+            <label for="position">Position you are/have served in under CASOR Nigeria</label>
+            <input type="text" id="position" name="position">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="land">Does your Chapter have its own Land/Chapel owned by CASOR?</label>
+            <select id="land" name="land">
+              <option value="">Select</option>
+              <option>Yes</option><option>No</option>
+            </select>
+          </div>
+          <div>
+            <label for="secretariate">Does your Chapter have a Secretariate?</label>
+            <select id="secretariate" name="secretariate">
+              <option value="">Select</option>
+              <option>Yes</option><option>No</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Next of Kin & Family</legend>
+        <div class="grid-2">
+          <div>
+            <label for="nokname">Name of Next of Kin</label>
+            <input type="text" id="nokname" name="nokname">
+          </div>
+          <div>
+            <label for="nokcontact">Contact of Next of Kin</label>
+            <input type="tel" id="nokcontact" name="nokcontact">
+          </div>
+          <div>
+            <label for="nokstate">Next of Kin State of Origin</label>
+            <input type="text" id="nokstate" name="nokstate">
+          </div>
+          <div>
+            <label for="guardiancontact">Contact of Family/Guardian</label>
+            <input type="tel" id="guardiancontact" name="guardiancontact">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Banking Details</legend>
+        <div class="grid-2">
+          <div>
+            <label for="bank">Bank Name</label>
+            <input type="text" id="bank" name="bank">
+          </div>
+          <div>
+            <label for="accno">10 Digit Account Number</label>
+            <input type="text" id="accno" name="accno" maxlength="10" pattern="\d{10}" inputmode="numeric">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Church & Skills</legend>
+        <div class="grid-2">
+          <div>
+            <label for="church">Home Church</label>
+            <input type="text" id="church" name="church">
+          </div>
+          <div>
+            <label for="skill">Skill or Profession</label>
+            <input type="text" id="skill" name="skill">
+          </div>
+        </div>
+        <div>
+          <label for="growth">Discuss ways you know the fellowship can grow</label>
+          <textarea id="growth" name="growth" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Upload</legend>
+        <div>
+          <label for="picture">Upload Picture</label>
+          <input type="file" id="picture" name="picture" accept="image/*">
+        </div>
+      </fieldset>
+
+      <div class="checkbox">
+        <input type="checkbox" id="agree" name="agree" required>
+        <label for="agree">I confirm that the information provided is accurate, and I agree to abide by the rules and values of CASOR Nigeria.</label>
+      </div>
+      
+      <button type="submit" class="btn">Submit Application</button>
+      <p class="note">Your data is secure and will only be used for membership purposes.</p>
+    </form>
+  </div>
+  
+</div>
+
+<!-- =========================================
+LOADER
+========================================= -->
+
+<div class="form-loader" id="formLoader">
+
+<div class="loader-box">
+
+<div class="loader-spinner"></div>
+
+<div class="loader-text">
+Submitting Form...
+</div>
+
+</div>
+
+</div>
+
+<!-- =========================================
+SUCCESS + ERROR MESSAGE
+========================================= -->
+
+<div class="success-message" id="successMessage">
+    Form submitted successfully.
+</div>
+
+<div class="error-message" id="errorMessage">
+    Something went wrong. Please try again.
+</div>
+
+
+<script src="js/app.js"></script>
+</body>
+<script>
+
+/* =========================================
+GOOGLE APPS SCRIPT URL
+========================================= */
+
+const scriptURL = "https://script.google.com/macros/s/AKfycby8G3KmZ_l5wC_260aTDeqGWWgNsOHbG8tANvj3BJGBcmnIvC7qY5U1RBvKGOzeZDM/exec";
+
+/* =========================================
+FORM
+========================================= */
+
+const form =
+document.querySelector("form");
+
+const submitButton =
+document.querySelector(".btn");
+
+const loader =
+document.getElementById("formLoader");
+
+const successMessage =
+document.getElementById("successMessage");
+
+const errorMessage =
+document.getElementById("errorMessage");
+
+/* =========================================
+UPLOAD FILE
+========================================= */
+
+async function uploadFile(file){
+
+if(!file) return null;
+
+return new Promise((resolve,reject)=>{
+
+const reader = new FileReader();
+
+reader.onload = e => {
+
+const base64 =
+e.target.result.split(",");
+
+resolve({
+
+fileName:file.name,
+
+mimeType:
+base64[0].match(/:(.*?);/)[1],
+
+data:base64[1]
+
+});
+
+};
+
+reader.onerror = reject;
+
+reader.readAsDataURL(file);
+
+});
+
+}
+
+/* =========================================
+SHOW LOADER
+========================================= */
+
+function showLoader(){
+
+loader.classList.add("active");
+
+submitButton.disabled = true;
+
+submitButton.innerText =
+"Submitting...";
+
+}
+
+/* =========================================
+HIDE LOADER
+========================================= */
+
+function hideLoader(){
+
+loader.classList.remove("active");
+
+submitButton.disabled = false;
+
+submitButton.innerText =
+"Submit Application";
+
+}
+
+/* =========================================
+SHOW SUCCESS
+========================================= */
+
+function showSuccess(message){
+
+successMessage.style.display = "block";
+
+successMessage.innerText = message;
+
+setTimeout(()=>{
+
+successMessage.style.display = "none";
+
+},5000);
+
+}
+
+/* =========================================
+SHOW ERROR
+========================================= */
+
+function showError(message){
+
+errorMessage.style.display = "block";
+
+errorMessage.innerText = message;
+
+setTimeout(()=>{
+
+errorMessage.style.display = "none";
+
+},5000);
+
+}
+
+/* =========================================
+FORM SUBMIT
+========================================= */
+
+form.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+/* =========================================
+PREVENT DOUBLE SUBMIT
+========================================= */
+
+if(submitButton.disabled){
+return;
+}
+
+showLoader();
+
+try{
+
+/* =========================================
+GET FORM DATA
+========================================= */
+
+const formData =
+new FormData(form);
+
+let payload = {};
+
+/* =========================================
+AUTO FORM FIELD DETECTION
+========================================= */
+
+for(let [key,value] of formData.entries()){
+
+if(key !== "picture"){
+
+payload[key] = value;
+
+}
+
+}
+
+/* =========================================
+AUTO FORM NAME
+========================================= */
+
+payload.formName =
+"CASOR Nigeria Membership Form";
+
+/* =========================================
+ACTION
+========================================= */
+
+payload.action = "create";
+
+/* =========================================
+UPLOAD IMAGE
+========================================= */
+
+const imageFile =
+document.getElementById("picture").files[0];
+
+if(imageFile){
+
+payload.fileData =
+await uploadFile(imageFile);
+
+}
+
+/* =========================================
+SEND TO GOOGLE APPS SCRIPT
+========================================= */
+
+const response =
+await fetch(scriptURL,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"text/plain"
+},
+
+body:JSON.stringify(payload)
+
+});
+
+const result =
+await response.json();
+
+console.log(result);
+
+/* =========================================
+SUCCESS
+========================================= */
+
+if(result.status === "success"){
+
+showSuccess(
+"Form submitted successfully"
+);
+
+/* =========================================
+RESET FORM
+========================================= */
+
+form.reset();
+
+}else{
+
+showError(
+result.message ||
+"Submission failed"
+);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+showError(
+"Network error or server error"
+);
+
+}
+
+/* =========================================
+ENABLE FORM AGAIN
+========================================= */
+
+hideLoader();
+
+});
+
+</script>
+</html>
+
+

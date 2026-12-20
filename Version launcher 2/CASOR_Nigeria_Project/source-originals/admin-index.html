@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>CASOR Master Catalog Admin</title>
+  <style>
+    :root{--navy:#10243a;--navy2:#1b3b59;--gold:#d5a84b;--ink:#182433;--muted:#687789;--line:#e5eaf0;--paper:#f4f7fb;--white:#fff;--red:#b42318;--green:#16794b}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+    .top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:34px max(22px,calc((100% - 1180px)/2))}
+    .top small{color:#e8c879;letter-spacing:2px;font-weight:700;text-transform:uppercase}.top h1{font-size:clamp(27px,4vw,42px);margin:10px 0 8px}.top p{margin:0;color:#d5e0eb;max-width:760px;line-height:1.6}
+    main{max-width:1180px;margin:28px auto;padding:0 20px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.intro h2{margin:0 0 6px;font-size:23px}.intro p{margin:0;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .module{border:1px solid var(--line);border-radius:17px;background:#fff;padding:22px;text-align:left;cursor:pointer;min-height:150px;transition:.2s;box-shadow:0 5px 20px #152a3d08}
+    .module:hover,.module.active{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px #152a3d12}.module.active{outline:2px solid #d5a84b44}
+    .module .ico{width:43px;height:43px;border-radius:13px;background:#f8f0df;color:#8c641c;display:grid;place-items:center;font-size:22px;margin-bottom:15px}
+    .module strong{display:block;font-size:19px;color:var(--navy);margin-bottom:6px}.module span{font-size:13px;color:var(--muted);line-height:1.45}
+    .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:22px;padding:24px;box-shadow:0 8px 26px #152a3d08}.panel.show{display:block}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}.panel-head h2{margin:0;font-size:22px;color:var(--navy)}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .switchline{display:flex;align-items:center;gap:10px;color:#34465a;font-weight:650;font-size:14px}.switchline input{width:19px;height:19px;accent-color:var(--navy)}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+    label{font-size:13px;font-weight:700;color:#34465a}input,select,textarea{width:100%;border:1px solid #d8e0e9;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#b88a35;box-shadow:0 0 0 3px #d5a84b22}textarea{min-height:110px;resize:vertical}
+    input[type=file]{padding:9px;background:#fafbfd}.hint{font-size:12px;color:var(--muted);line-height:1.4}.preview{width:100px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;background:#f4f6f8}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--navy);color:white}.secondary{background:#eef2f6;color:#34465a}.danger{background:#fff0ef;color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}
+    .date-toggle{border:1px solid #d8e0e9;border-radius:11px;background:#f8fafc;color:var(--navy);padding:13px 15px;text-align:left;font-weight:750;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%}
+    .date-panel{display:none;border:1px solid var(--line);border-top:0;border-radius:0 0 11px 11px;padding:15px;background:#fcfdff}.date-panel.open{display:block}
+    .date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duration{margin-top:13px;padding:11px 13px;background:#edf7f0;border-radius:9px;color:#17643f;font-size:14px;font-weight:750}
+    .tablewrap{display:none;margin-top:22px}.tablewrap.show{display:block}.tabletop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.tabletop h3{margin:0;color:var(--navy)}.search{max-width:280px}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:650px}table{border-collapse:collapse;width:100%;min-width:900px;background:white}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px;vertical-align:middle;max-width:300px}th{background:#f4f7fa;color:#45566a;position:sticky;top:0;z-index:1}td img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #e6ebf0;background:#f5f6f8;display:block}td .mini{padding:7px 10px;font-size:12px;margin:2px}.celltext{white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:auto}
+    .empty{text-align:center;color:var(--muted);padding:25px}.status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;font-size:13px}.status.show{display:block}.status.ok{background:#eaf7f0;color:var(--green)}.status.err{background:#fff0ef;color:var(--red)}
+    .loading{display:none;color:var(--muted);font-size:13px}.loading.show{display:inline}footer{text-align:center;color:#8a96a4;font-size:12px;padding:24px}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.top{padding:28px 20px}.cards{grid-template-columns:1fr 1fr;gap:9px}.module{padding:15px;min-height:135px}.module strong{font-size:16px}.module span{font-size:12px}.panel{padding:17px}.formgrid,.date-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.intro{display:block}.intro p{margin-top:7px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <small>Content administration · External hosting</small>
+  <h1>Master Catalog</h1>
+  <p>A central workspace to add, update, review and manage ministry profiles, upcoming programs, books and organizational information.</p>
+</header>
+<section id="adminLoginPanel" style="max-width:560px;margin:28px auto;padding:24px;background:#fff;border:1px solid #e5eaf0;border-radius:18px;box-shadow:0 8px 26px #152a3d08">
+  <h2 style="margin:0 0 8px;color:#10243a">Administrator sign in</h2>
+  <p style="color:#687789;margin:0 0 18px">Only designated officers can access this dashboard. Administrator records are stored securely in Apps Script Properties. Only an existing designated administrator can invite another officer.</p>
+  <form id="adminLoginForm" style="display:grid;gap:12px">
+    <label>Email address<input id="adminEmail" type="email" required autocomplete="username"></label>
+    <label>Password<input id="adminPassword" type="password" required autocomplete="current-password"></label>
+    <label id="activationNameWrap" style="display:none">Full name for first-time activation<input id="activationName" type="text" autocomplete="name"></label>
+    <label id="inviteCodeWrap" style="display:none">One-time activation code<input id="inviteCode" type="text" autocomplete="one-time-code"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">Sign in</button><button class="btn secondary" id="activateAdminBtn" type="button">Activate designated account</button></div>
+    <p id="loginStatus" role="status" style="margin:0;color:#b42318"></p>
+  </form>
+</section>
+<main id="adminWorkspace" style="display:none">
+  <div class="intro"><div><h2>Add or Edit Data</h2><p id="signedInAs">Select a category to open its form and manage saved records.</p></div><button class="btn secondary" id="changePasswordBtn" type="button">Change password</button></div><div id="passwordPanel" style="display:none;background:#fff;border:1px solid #e5eaf0;border-radius:14px;padding:18px;margin-bottom:20px;max-width:560px"><form id="passwordForm" style="display:grid;gap:10px"><label>Current password<input id="currentPassword" type="password" required></label><label>New password<input id="newPassword" type="password" minlength="12" required></label><button class="btn primary" type="submit">Update password</button><p id="passwordStatus" role="status"></p></form></div>
+  <section class="cards" aria-label="Catalog categories">
+    <button class="module" data-module="ministries"><div class="ico">✦</div><strong>Ministries</strong><span>People, chapters, positions and ministry profiles</span></button>
+    <button class="module" data-module="programs"><div class="ico">▣</div><strong>Programs / Events</strong><span>Upcoming programs, dates, hosts and details</span></button>
+    <button class="module" data-module="books"><div class="ico">▤</div><strong>Books</strong><span>Book details, cover images and reading links</span></button>
+    <button class="module" data-module="about"><div class="ico">◎</div><strong>About</strong><span>Organizational profile and long-form information</span></button>
+    <button class="module" data-module="membership"><div class="ico">♙</div><strong>Membership</strong><span>View and manage submitted membership forms</span></button>
+    <button class="module" data-module="admins"><div class="ico">♜</div><strong>Designated Officers</strong><span>Add administrators who are permitted to sign in and approve programmes</span></button>
+  </section>
+  <section class="panel" id="editor">
+    <div class="panel-head">
+      <div><h2 id="formTitle">Ministries information</h2><p id="formSubtitle">Add a new record or select Edit from the table.</p></div>
+      <label class="switchline"><input type="checkbox" id="showData"> Show saved data</label>
+    </div>
+    <form id="recordForm">
+      <input type="hidden" id="recordId">
+      <div id="dynamicFields" class="formgrid"></div>
+      <div class="actions"><button class="btn primary" id="submitBtn" type="submit">Save record</button><button class="btn secondary" id="resetBtn" type="button">Clear form</button><span class="loading" id="busy">Please wait…</span></div>
+    </form>
+    <div class="status" id="status"></div>
+    <div class="tablewrap" id="tableWrap">
+      <div class="tabletop"><h3 id="tableTitle">Saved records</h3><input class="search" id="tableSearch" placeholder="Search this catalog…"></div>
+      <div class="scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">No records loaded.</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>Master Catalog · Authorized content management</footer>
+<script>
+/*
+ * FORM CONFIGURATION:
+ * Add a field by adding one item to the relevant module's fields array.
+ * The backend automatically creates a new spreadsheet column for any new field key.
+ * Supported types: text, tel, email, url, date, number, textarea, file.
+ * Example: ['email','Email address','email',false]
+ */
+const MODULES = {
+  ministries:{title:'Ministries',sheet:'Ministries',fields:[
+    ['name','Individual name','text',true],['zone','Zone','text',true],['subZone','Sub-zone','text',true],
+    ['chapter','Chapter','text',true],['contact','Contact / phone number','tel',false],
+    ['position','Position','text',true],['session','Session','text',false],
+    ['description','Description','textarea',true],['quote','Quote','textarea',false],['image','Profile image','file',false]
+  ]},
+  programs:{title:'Programs / Events',sheet:'Programs',fields:[
+    ['title','Program / event title','text',true],
+    ['dateRange','Program dates','daterange',true],
+    ['description','Description','textarea',true],['host','Host','text',true]
+  ]},
+  books:{title:'Books',sheet:'Books',fields:[
+    ['title','Book title','text',true],['description','Description','textarea',true],['price','Price','text',false],
+    ['image','Book cover image','file',false],['link','Book link / URL','url',false]
+  ]},
+  about:{title:'About',sheet:'About',fields:[['content','About the organization','textarea',true]]},
+  membership:{title:'Membership',sheet:'Membership',fields:[]},
+  admins:{title:'Designated Officers (Script Properties)',fields:[['name','Officer full name','text',true],['email','Officer email','email',true],['designation','Designation / office','text',true]]}
+};
+const API_URL='https://script.google.com/macros/s/AKfycbxdS46Azk9uvvue8WbM2yLMQJfCinlVe9_peWAONduJmovoabGe4BN7f3IP2Lpv26PP/exec';
+let ADMIN_TOKEN=sessionStorage.getItem('casorAdminToken')||'';let ADMIN_USER=JSON.parse(sessionStorage.getItem('casorAdminUser')||'null');
+let currentModule='ministries', currentRows=[], currentHeaders=[], editingImageUrl='';
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(msg,type='ok'){const e=$('status');e.textContent=msg;e.className='status show '+(type==='err'?'err':'ok');}
+function clearStatus(){$('status').className='status';}
+function activateModule(key){
+  currentModule=key;editingImageUrl='';
+  document.querySelectorAll('.module').forEach(b=>b.classList.toggle('active',b.dataset.module===key));
+  $('editor').classList.add('show');$('formTitle').textContent=MODULES[key].title+' information';
+  $('formSubtitle').textContent=key==='membership'?'Review submitted applications. Use Edit or Delete to manage a member.':'Add a new record or select Edit from the saved-data table.';
+  $('tableTitle').textContent=key==='membership'?'Membership applications':'Saved '+MODULES[key].title.toLowerCase();
+  $('showData').checked=key==='membership';$('showData').parentElement.style.display=key==='membership'?'none':'flex';
+  $('tableWrap').classList.toggle('show',key==='membership');$('tableSearch').value='';
+  $('recordForm').style.display=key==='membership'?'none':'block';
+  buildFields();resetForm(false);clearStatus();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+  if(key==='about') loadAboutForEditor();
+  if(key==='ministries') addSuggestionLists();
+  if(key==='books') addPriceSettingControl();
+  if(key==='membership') loadRows();
+}
+async function addSuggestionLists(){const fields=['zone','subZone','chapter','session'];for(const n of fields){const el=$('f_'+n);if(!el)continue;const dl=document.createElement('datalist');dl.id='list_'+n;el.setAttribute('list',dl.id);el.parentNode.appendChild(dl);try{const r=await jsonp({action:'suggestions',field:n==='subZone'?'subZone':n});(r.values||[]).forEach(v=>{const o=document.createElement('option');o.value=v;dl.appendChild(o)});}catch(e){console.warn(e)}}const se=$('f_session');if(se&&!se.value){const y=new Date().getFullYear();se.value=(y-1)+'/'+y;}}
+function addPriceSettingControl(){const h=$('dynamicFields');const w=document.createElement('div');w.className='field full';w.innerHTML='<label><input type="checkbox" id="showBookPrices" style="width:auto"> Display book prices on public book pages</label><span class="hint">This setting is stored in the Settings tab and can be read by any external page.</span>';h.appendChild(w);jsonp({action:'setting',key:'showBookPrices'}).then(r=>{$('showBookPrices').checked=String(r.value)==='true'});$('showBookPrices').addEventListener('change',async e=>{try{const x=await apiPost({action:'setting',key:'showBookPrices',value:e.target.checked,token:ADMIN_TOKEN});setStatus(x.ok?'Price display setting saved.':x.message,x.ok?'ok':'err')}catch(err){setStatus(err.message,'err')}});}
+function buildFields(){
+  const holder=$('dynamicFields');holder.innerHTML='';
+  if(currentModule==='membership') return; // Membership is a review/edit/delete table only.
+  MODULES[currentModule].fields.forEach(([name,label,type,required])=>{
+    if(type==='daterange'){
+      const wrap=document.createElement('div');wrap.className='field full';
+      const heading=document.createElement('label');heading.textContent='Program dates';wrap.appendChild(heading);
+      const grid=document.createElement('div');grid.className='date-grid';
+      [['startDate','Starting date'],['endDate','Ending date']].forEach(([id,labelText])=>{
+        const box=document.createElement('div');box.className='field';
+        const lab=document.createElement('label');lab.htmlFor='f_'+id;lab.textContent=labelText+' *';
+        const input=document.createElement('input');input.type='date';input.id='f_'+id;input.name=id;input.required=true;
+        input.addEventListener('change',()=>{
+          if(id==='startDate') $('f_endDate').min=input.value;
+          updateDuration();
+        });
+        box.append(lab,input);grid.appendChild(box);
+      });
+      const durationWrap=document.createElement('div');durationWrap.className='field full';
+      const durationLabel=document.createElement('label');durationLabel.htmlFor='f_durationDays';durationLabel.textContent='Automatically calculated duration';
+      const durationInput=document.createElement('input');durationInput.type='text';durationInput.id='f_durationDays';durationInput.name='durationDays';durationInput.readOnly=true;durationInput.placeholder='Select both dates to calculate the number of days';
+      const duration=document.createElement('div');duration.className='duration';duration.id='durationText';duration.textContent='Duration will appear here after both dates are selected.';
+      durationWrap.append(durationLabel,durationInput,duration);wrap.append(grid,durationWrap);holder.appendChild(wrap);return;
+    }
+    const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');
+    const lab=document.createElement('label');lab.htmlFor='f_'+name;lab.textContent=label+(required?' *':'');wrap.appendChild(lab);
+    let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=name==='content'?12:5;}else{input=document.createElement('input');input.type=type==='file'?'file':type;}
+    input.id='f_'+name;input.name=name;if(required)input.required=true;
+    if(type==='file'){input.accept='image/*';input.addEventListener('change',()=>previewImage(input,wrap));}
+    wrap.appendChild(input);
+    if(type==='file'){const hint=document.createElement('div');hint.className='hint';hint.textContent='Images are stored in the shared Google Drive folder. Maximum recommended size: 5 MB.';wrap.appendChild(hint);const img=document.createElement('img');img.className='preview';img.id='preview_'+name;wrap.appendChild(img);}
+    holder.appendChild(wrap);
+  });
+}
+function updateDuration(){
+  const startValue=$('f_startDate')?.value,endValue=$('f_endDate')?.value;
+  const durationInput=$('f_durationDays'),display=$('durationText'),endInput=$('f_endDate');
+  if(endInput&&startValue)endInput.min=startValue;
+  if(!startValue||!endValue){if(durationInput)durationInput.value='';if(display)display.textContent='Duration will appear here after both dates are selected.';return;}
+  // Parse date-only values as UTC to avoid daylight-saving/time-zone rounding errors.
+  const start=Date.parse(startValue+'T00:00:00Z'),end=Date.parse(endValue+'T00:00:00Z');
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<start){if(durationInput)durationInput.value='';if(display)display.textContent='Ending date cannot be earlier than starting date.';return;}
+  const days=Math.max(1,Math.round((end-start)/86400000));
+  if(durationInput)durationInput.value=days+' day'+(days===1?'':'s');
+  if(display)display.textContent='Total duration: '+days+' day'+(days===1?'':'s')+' based on the difference between the dates; same-day events count as 1 day.';
+}
+function previewImage(input,wrap){const file=input.files[0],img=wrap.querySelector('img');if(!file){img.style.display='none';return;}if(!file.type.startsWith('image/')){setStatus('Please select an image file.','err');input.value='';return;}if(file.size>5*1024*1024){setStatus('Image is larger than 5 MB. Please choose a smaller image.','err');input.value='';return;}img.src=URL.createObjectURL(file);img.style.display='block';}
+function resetForm(clear=true){$('recordForm').reset();$('recordId').value='';editingImageUrl='';$('submitBtn').textContent='Save record';$('formSubtitle').textContent='Add a new record or select Edit from the table.';document.querySelectorAll('.preview').forEach(i=>{i.style.display='none';i.removeAttribute('src');});if(clear)clearStatus();}
+async function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});}
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='casor_'+Math.random().toString(36).slice(2);const s=document.createElement('script');const t=setTimeout(()=>{cleanup();reject(new Error('API read timed out'));},20000);function cleanup(){clearTimeout(t);delete window[cb];s.remove();}window[cb]=v=>{cleanup();resolve(v)};s.src=API_URL+'?'+new URLSearchParams({...params,callback:cb});s.onerror=()=>{cleanup();reject(new Error('Could not connect to API'));};document.body.appendChild(s);});}
+async function apiPost(payload){const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return res.json();}
+async function gas(method,...args){if(!API_URL.startsWith('https://'))throw new Error('Set API_URL to your deployed Apps Script /exec URL.');if(!ADMIN_TOKEN)throw new Error('Please sign in with a designated administrator account.');if(method==='listRecords'){if(args[0]==='admins')return apiPost({action:'adminList',module:'admins',token:ADMIN_TOKEN});return apiPost({action:'list',module:args[0],token:ADMIN_TOKEN});}if(method==='saveRecord'){if(args[0]==='admins')return apiPost({action:'adminCreateOfficer',...args[1],token:ADMIN_TOKEN});return apiPost({action:'save',module:args[0],data:args[1],token:ADMIN_TOKEN});}if(method==='deleteRecord')return apiPost({action:'delete',module:args[0],id:args[1],token:ADMIN_TOKEN});if(method==='approveProgram')return apiPost({action:'approve',eventId:args[0],token:ADMIN_TOKEN});throw new Error('Unsupported API action');}
+
+async function submitRecord(ev){
+  ev.preventDefault();clearStatus();if(!$('recordForm').reportValidity())return;
+  if(currentModule==='programs'){
+    updateDuration();
+    if(!$('f_durationDays').value){setStatus('Please select a valid starting and ending date.','err');return;}
+  }
+  $('busy').classList.add('show');$('submitBtn').disabled=true;
+  try{
+    const data={};
+    if(currentModule==='membership'){
+      if(!$('recordId').value) throw new Error('Membership applications cannot be created here. Select an existing member and choose Edit.');
+      document.querySelectorAll('[data-member-field]').forEach(el=>{data[el.dataset.memberField]=el.value.trim();});
+    }else{
+      MODULES[currentModule].fields.forEach(([name,label,type])=>{
+        if(type!=='file'&&type!=='daterange'){const el=$('f_'+name);if(el)data[name]=el.value.trim();}
+      });
+    }
+    if(currentModule==='programs'){
+      data.startDate=$('f_startDate').value;
+      data.endDate=$('f_endDate').value;
+      data.durationDays=Math.max(1,Math.round((Date.parse(data.endDate+'T00:00:00Z')-Date.parse(data.startDate+'T00:00:00Z'))/86400000));
+    }
+    data.id=$('recordId').value;if(currentModule!=='membership')data.imageUrl=editingImageUrl;
+    const fileField=MODULES[currentModule].fields.find(f=>f[2]==='file');
+    if(fileField){const file=$('f_'+fileField[0]).files[0];if(file)data.imageFile={name:file.name,mimeType:file.type,base64:await fileToBase64(file)};}
+    const result=await gas('saveRecord',currentModule,data);if(!result?.ok)throw new Error(result?.message||'Record could not be saved.');
+    setStatus(result.message||'Record saved successfully.');resetForm(false);
+    if(currentModule==='about')await loadAboutForEditor();
+    if(currentModule==='membership'){$('recordForm').style.display='none';await loadRows();}
+    else if($('showData').checked)await loadRows();
+  }catch(err){setStatus(err.message||'Unexpected error.','err');}
+  finally{$('busy').classList.remove('show');$('submitBtn').disabled=false;}
+}
+async function loadAboutForEditor(){
+  try{
+    const result=await gas('listRecords','about');if(!result.ok)throw new Error(result.message||'Could not load About content.');
+    const row=(result.rows||[])[0];
+    if(row){
+      $('recordId').value=row.id||'';$('f_content').value=row.content||'';
+      $('submitBtn').textContent='Save About changes';
+      $('formSubtitle').textContent='Your existing About profile is loaded. Edit this text and save to replace it; a second About record will not be created.';
+    }else{
+      $('submitBtn').textContent='Save About profile';
+      $('formSubtitle').textContent='No About profile exists yet. Add the initial text; future saves will update this same record.';
+    }
+  }catch(err){setStatus(err.message||'Could not load About content.','err');}
+}
+async function loadRows(){
+  $('tableBody').innerHTML='<tr><td class="empty">Loading records…</td></tr>';
+  try{const result=await gas('listRecords',currentModule);if(!result.ok)throw new Error(result.message);currentRows=result.rows||[];currentHeaders=result.headers||[];renderRows();}
+  catch(err){$('tableBody').innerHTML='<tr><td class="empty">'+esc(err.message)+'</td></tr>';}
+}
+function renderRows(){
+  const hidden=new Set(['imageFileId','ownerHash']);const cols=currentHeaders.filter(h=>!hidden.has(h));
+  $('tableHead').innerHTML='<tr>'+cols.map(h=>'<th>'+esc(h==='submittedAt'?'Submitted at':h==='updatedAt'?'Last updated':h==='source'?'Source':h)+'</th>').join('')+'<th>Actions</th></tr>'; 
+  const q=$('tableSearch').value.toLowerCase(),filtered=currentRows.filter(r=>Object.values(r).some(v=>String(v??'').toLowerCase().includes(q)));
+  if(!filtered.length){$('tableBody').innerHTML='<tr><td class="empty" colspan="'+(cols.length+1)+'">No records found.</td></tr>';return;}
+  $('tableBody').innerHTML=filtered.map(r=>'<tr>'+cols.map(k=>{
+    const val=r[k]??'';
+    if(k==='source'&&val){return '<td>'+ (val==='portal'?'External page':'Admin form') +'</td>'; }
+    if(k==='imageUrl'&&val){const fallback=r.imageFileId?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(r.imageFileId):'';return '<td><img src="'+esc(val)+'" alt="Uploaded image" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback!==\'1\'&&\''+esc(fallback)+'\'){this.dataset.fallback=\'1\';this.src=\''+esc(fallback)+'\';}else{this.style.display=\'none\';this.insertAdjacentText(\'afterend\',\'Image unavailable\');}"></td>';}
+    if((k==='link'||k.toLowerCase().endsWith('url'))&&val){return '<td><a href="'+esc(val)+'" target="_blank" rel="noopener">Open link</a></td>';}
+    const text=String(val);return '<td><div class="celltext" title="'+esc(text)+'">'+esc(text.length>220?text.slice(0,217)+'…':text)+'</div></td>';
+  }).join('')+'<td>'+(currentModule==='programs'?'<button class="btn primary mini" data-approve="'+esc(r.id)+'">Approve</button>':'')+(currentModule==='admins'?'Designated':'<button class="btn secondary mini" data-edit="'+esc(r.id)+'">Edit</button>'+(currentModule==='about'?'':'<button class="btn danger mini" data-delete="'+esc(r.id)+'">Delete</button>'))+'</td></tr>').join('');
+  $('tableBody').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Record your administrator approval for this programme?'))return;b.disabled=true;try{const result=await gas('approveProgram',b.dataset.approve);if(!result.ok)throw new Error(result.message||'Approval failed');setStatus(result.message||'Programme approval recorded.');b.textContent='Approved';b.disabled=true;}catch(err){setStatus(err.message||'Approval failed.','err');b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editRecord(b.dataset.edit)));
+  $('tableBody').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteRecord(b.dataset.delete)));
+}
+function editRecord(id){
+  const row=currentRows.find(r=>String(r.id)===String(id));if(!row)return;resetForm(false);$('recordId').value=row.id;editingImageUrl=row.imageUrl||'';
+  if(currentModule==='membership'){
+    const holder=$('dynamicFields');holder.innerHTML='';
+    const excluded=new Set(['id','submittedAt','updatedAt','source','ownerHash','imageFileId']);
+    currentHeaders.filter(h=>!excluded.has(h)).forEach(name=>{
+      const wrap=document.createElement('div');wrap.className='field'+(/description|address|growth|quote/i.test(name)?' full':'');
+      const label=document.createElement('label');label.textContent=name.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());wrap.appendChild(label);
+      let el;if(/imageUrl/i.test(name)){el=document.createElement('input');el.type='url';}
+      else if(/address|growth|description/i.test(name)){el=document.createElement('textarea');el.rows=4;}
+      else{el=document.createElement('input');el.type='text';}
+      el.dataset.memberField=name;el.value=row[name]??'';wrap.appendChild(el);holder.appendChild(wrap);
+    });
+    $('recordForm').style.display='block';$('submitBtn').textContent='Update membership record';
+    $('formTitle').textContent='Edit membership application';$('formSubtitle').textContent='Update the submitted member information, then save your changes.';
+    $('editor').scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
+  MODULES[currentModule].fields.forEach(([name,label,type])=>{if(type==='file'||type==='daterange')return;const el=$('f_'+name);if(el)el.value=row[name]??'';});
+  if(currentModule==='programs'){$('f_startDate').value=row.startDate||'';$('f_endDate').value=row.endDate||'';updateDuration();}
+  if(editingImageUrl){const img=$('preview_image');if(img){img.src=editingImageUrl;img.style.display='block';}}
+  $('submitBtn').textContent=currentModule==='about'?'Save About changes':'Update record';$('formSubtitle').textContent=currentModule==='about'?'Edit the existing About profile. Saving replaces this same record.':'Editing an existing record. Leave the image field empty to keep its current image.';
+  clearStatus();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function deleteRecord(id){
+  const row=currentRows.find(r=>String(r.id)===String(id)),label=row?.title||row?.name||'this record';
+  if(!confirm('Delete "'+label+'"? Its associated image will also be moved to Drive trash.'))return;
+  try{const result=await gas('deleteRecord',currentModule,id);if(!result.ok)throw new Error(result.message);setStatus('Record deleted.');await loadRows();}
+  catch(err){setStatus(err.message,'err');}
+}
+async function adminLogin(){const email=$('adminEmail').value.trim(),password=$('adminPassword').value;if(!email||!password)throw new Error('Enter your email and password.');const r=await apiPost({action:'login',email,password});if(!r.ok)throw new Error(r.message||'Sign in failed.');ADMIN_TOKEN=r.token;ADMIN_USER=r.user;sessionStorage.setItem('casorAdminToken',ADMIN_TOKEN);sessionStorage.setItem('casorAdminUser',JSON.stringify(ADMIN_USER));$('adminLoginPanel').style.display='none';$('adminWorkspace').style.display='block';$('signedInAs').textContent='Signed in as '+ADMIN_USER.name+' · '+ADMIN_USER.designation;}
+$('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='Signing in…';try{await adminLogin();}catch(err){$('loginStatus').textContent=err.message;}});
+$('activateAdminBtn').addEventListener('click',async()=>{const email=$('adminEmail').value.trim(),password=$('adminPassword').value,name=$('activationName').value.trim(),inviteCode=$('inviteCode').value.trim();if(!email||password.length<12||!inviteCode){$('loginStatus').textContent='Enter your designated email and a password of at least 12 characters.';return;}try{const r=await apiPost({action:'adminActivate',email,password,name,inviteCode});if(!r.ok)throw new Error(r.message);$('loginStatus').style.color='#16794b';$('loginStatus').textContent=r.message;}catch(err){$('loginStatus').style.color='#b42318';$('loginStatus').textContent=err.message;}});
+$('adminEmail').addEventListener('input',()=>{$('activationNameWrap').style.display='block';$('inviteCodeWrap').style.display='block';});
+if(ADMIN_TOKEN&&ADMIN_USER){$('adminLoginPanel').style.display='none';$('adminWorkspace').style.display='block';$('signedInAs').textContent='Signed in as '+ADMIN_USER.name+' · '+ADMIN_USER.designation;}
+$('changePasswordBtn').addEventListener('click',()=>{$('passwordPanel').style.display=$('passwordPanel').style.display==='none'?'block':'none';});
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();try{const r=await apiPost({action:'adminChangePassword',currentPassword:$('currentPassword').value,newPassword:$('newPassword').value,token:ADMIN_TOKEN});if(!r.ok)throw new Error(r.message);$('passwordStatus').textContent=r.message;$('passwordForm').reset();}catch(err){$('passwordStatus').textContent=err.message;}});
+$('recordForm').addEventListener('submit',submitRecord);
+$('resetBtn').addEventListener('click',()=>{resetForm();if(currentModule==='membership')$('recordForm').style.display='none';});
+$('showData').addEventListener('change',async e=>{if(e.target.checked){$('tableWrap').classList.add('show');await loadRows();}else $('tableWrap').classList.remove('show');});
+$('tableSearch').addEventListener('input',renderRows);
+document.querySelectorAll('.module').forEach(b=>b.addEventListener('click',()=>activateModule(b.dataset.module)));
+activateModule('ministries');
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>About CASOR Nigeria</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Small page-specific additions; the shared stylesheet controls the main design. */
+        .page-content.about-content {
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+        .about-content .about-copy {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .about-content .about-state {
+            margin: 0;
+            padding: 1.25rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header><nav class="navbar"><div class="logo-box"><a href="index.html"><img src="images/casor-logo.jpg" alt="CASOR Logo"></a><div><h1>CASOR NIGERIA</h1><p>Christ Ambassadors Students Outreach</p></div></div><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="Mins.html">Leadership</a></li><li><a href="books-dynamic.html">Books</a></li><li><a href="membership.html">Membership</a></li><li><a href="account.html">Member Account</a></li></ul></nav></header>
+
+    <section class="page-header">
+        <h1>About CASOR Nigeria</h1>
+    </section>
+
+    <main>
+        <section class="page-content about-content" id="aboutContent" aria-live="polite" aria-busy="true">
+            <p class="about-state">Loading organizational profile…</p>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxdS46Azk9uvvue8WbM2yLMQJfCinlVe9_peWAONduJmovoabGe4BN7f3IP2Lpv26PP/exec';
+
+        function casorJSONP(params) {
+            return new Promise((resolve, reject) => {
+                const cb = 'casor_' + Math.random().toString(36).slice(2);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    delete window[cb];
+                    script.remove();
+                    reject(Error('CASOR API timed out'));
+                }, 20000);
+
+                window[cb] = value => {
+                    clearTimeout(timer);
+                    delete window[cb];
+                    script.remove();
+                    resolve(value);
+                };
+
+                script.onerror = () => {
+                    clearTimeout(timer);
+                    delete window[cb];
+                    script.remove();
+                    reject(Error('Could not connect to CASOR database'));
+                };
+
+                script.src = API_URL + '?' + new URLSearchParams({ ...params, callback: cb });
+                document.body.appendChild(script);
+            });
+        }
+
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]);
+
+        (async () => {
+            const element = document.getElementById('aboutContent');
+
+            try {
+                const response = await casorJSONP({ action: 'list', module: 'about' });
+                if (!response.ok) throw Error(response.message || 'The API returned an error.');
+
+                const row = (response.rows || [])[0];
+                element.setAttribute('aria-busy', 'false');
+
+                if (row && row.content) {
+                    element.innerHTML = '<div class="about-copy">' + esc(row.content) + '</div>';
+                } else {
+                    element.innerHTML = '<p class="about-state">The CASOR organizational profile has not been published yet.</p>';
+                }
+            } catch (error) {
+                element.setAttribute('aria-busy', 'false');
+                element.textContent = 'Unable to load the About information: ' + (error && error.message ? error.message : 'Unknown error');
+            }
+        })();
+    </script>
+</body>
+</html>

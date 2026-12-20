@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243a">
+    <title>About CASOR Nigeria</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Small page-specific additions; the shared stylesheet controls the main design. */
+        .page-content.about-content {
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+        .about-content .about-copy {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #ffffff;
+            line-height: 1.75;
+        }
+        .about-content .about-state {margin:0;padding:1.25rem;text-align:center;}
+        .founder-photo-placeholder{width:84px;height:84px;flex:0 0 84px;border-radius:50%;display:grid;place-items:center;background:#e8edf3;color:#10243a;font-weight:800;font-size:12px}.founder-card{display:flex;flex-direction:row;gap:10px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px;margin:0 0 16px;box-shadow:0 4px 14px #10243a10}.founder-card>div{min-width:0;flex:1}.founder-card img{width:62px;height:62px;flex:0 0 62px;border-radius:50%;object-fit:cover;cursor:zoom-in}.founder-card h2{font-size:1.05rem}.founder-card p{font-size:.85rem;line-height:1.4}.founder-card button{font-size:.82rem;padding:7px 10px}@media(max-width:520px){.founder-card{gap:8px;padding:8px}.founder-card img{width:52px;height:52px;flex-basis:52px}.founder-card h2{font-size:.95rem}}.founder-extra{display:none}.founder-extra.open{display:block}.founder-card img{width:84px;height:84px;border-radius:50%;object-fit:cover;cursor:zoom-in}.founder-card h2{margin:0 0 5px;color:#10243a}.founder-card p{margin:4px 0;color:#17283a;line-height:1.5;font-size:.94rem}.founder-card .founder-quote{color:#8a6418;font-weight:600}.founder-card .founder-bio{color:#17283a}.founder-card .founder-extra,.founder-card .founder-more{color:#17283a}.founder-card button{background:#10243a;color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}.founder-more{display:none;white-space:pre-wrap;margin-top:12px}.founder-more.open{display:block}.photo-modal{display:none;position:fixed;inset:0;background:#07111de8;z-index:9999;align-items:center;justify-content:center;padding:20px}.photo-modal.open{display:flex}.photo-modal img{max-width:min(92vw,720px);max-height:82vh;object-fit:contain;border-radius:12px}.photo-modal button{position:absolute;top:20px;right:20px;padding:10px 14px;border:0;border-radius:8px}
+    #founderProfile[hidden]{display:none!important}.about-content .about-copy{color:#ffffff!important}.about-content .about-state{color:#ffffff!important}.founder-card{background:#ffffff!important;color:#17283a!important}.founder-card h2,.founder-card p,.founder-card .founder-more{color:#17283a}.founder-card .founder-quote{color:#8a6418!important}
+    
+    /* Founder profile: horizontal photo + details, matching the supplied reference. */
+    #founderProfile[hidden]{display:none!important}
+    .founder-card{display:flex;flex-direction:row;align-items:center;gap:clamp(14px,3vw,28px);background:#fff!important;color:#17283a!important;border:1px solid #dbe3ec;border-radius:22px;padding:clamp(16px,3vw,30px);margin:0 auto 22px;max-width:1080px;box-shadow:0 10px 30px #07111d18}
+    .founder-card>img,.founder-card>.founder-photo-placeholder{width:clamp(112px,30vw,250px);height:clamp(112px,30vw,250px);flex:0 0 clamp(112px,30vw,250px);border-radius:50%;object-fit:cover}
+    .founder-card>div{min-width:0;flex:1}
+    .founder-card h2{margin:0 0 8px;color:#10243a;font-size:clamp(1.15rem,3.4vw,2rem);line-height:1.2;overflow-wrap:anywhere}
+    .founder-card p{margin:7px 0;color:#334155;line-height:1.55;font-size:clamp(.9rem,2.2vw,1.15rem);overflow-wrap:anywhere}
+    .founder-card .founder-quote{color:#8a6418!important;font-weight:600}
+    .founder-card .founder-more{display:none;color:#17283a;white-space:pre-wrap;margin-top:12px}
+    .founder-card .founder-more.open{display:block}
+    .founder-card button{background:#10243a;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:.9rem;font-weight:700;cursor:pointer}
+    @media(max-width:520px){.founder-card{gap:12px;padding:13px;border-radius:16px}.founder-card>img,.founder-card>.founder-photo-placeholder{width:clamp(100px,32vw,142px);height:clamp(100px,32vw,142px);flex-basis:clamp(100px,32vw,142px)}.founder-card p{font-size:.88rem}.founder-card button{padding:8px 11px;font-size:.82rem}}
+
+    </style>
+</head>
+<body>
+<header><nav class="navbar"><div class="logo-box"><a href="index.html"><img src="images/casor-logo.jpg" data-default-logo="images/casor-logo.jpg" alt="CASOR Logo"></a><div><h1>CASOR NIGERIA</h1><p>Christ Ambassadors Students Outreach</p></div></div><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li>
+  
+</ul></nav></header>
+
+    <section class="page-header">
+        <h1>About CASOR Nigeria</h1>
+    </section>
+
+    <main>
+        <section id="founderProfile" class="page-content" hidden></section>
+        <section class="page-content about-content" id="aboutContent" aria-live="polite" aria-busy="true">
+            <p class="about-state">Loading organizational profile…</p>
+        </section>
+    </main>
+    <div class="photo-modal" id="founderPhotoModal" role="dialog" aria-modal="true"><button type="button" id="closeFounderPhoto">Close</button><img id="founderLargePhoto" alt="Founder portrait"><a id="downloadFounderPhoto" download="casor-founder-photo.jpg" style="color:#fff">Download photo</a></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbx2D283XPez04vyGjzXqMgcxRHy6McfP7JOe7x4Hus_40po1HHSxytcJxTg0cLF66rP/exec';
+
+        function casorJSONP(params) {
+            return new Promise((resolve, reject) => {
+                const cb = 'casor_' + Math.random().toString(36).slice(2);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    delete window[cb];
+                    script.remove();
+                    reject(Error('CASOR API timed out'));
+                }, 20000);
+
+                window[cb] = value => {
+                    clearTimeout(timer);
+                    delete window[cb];
+                    script.remove();
+                    resolve(value);
+                };
+
+                script.onerror = () => {
+                    clearTimeout(timer);
+                    delete window[cb];
+                    script.remove();
+                    reject(Error('Could not connect to CASOR database'));
+                };
+
+                script.src = API_URL + '?' + new URLSearchParams({ ...params, callback: cb });
+                document.body.appendChild(script);
+            });
+        }
+
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]);
+
+        (async () => {
+            const founderBox=document.getElementById('founderProfile');
+            try {
+                const f=await casorJSONP({action:'founder'});
+                if(f && f.profile && f.profile.name){
+                    const p=f.profile;
+                    const founderVisible=f.visible!==false && String(f.visible).toLowerCase()!=='false';
+                    founderBox.hidden=!founderVisible;
+                    if(founderVisible){
+                        founderBox.innerHTML='<article class="founder-card">'+(p.imageUrl?'<img id="founderThumb" src="'+esc(p.imageUrl)+'" alt="Founder portrait">':'<img id="founderThumb" src="images/casor-logo.jpg" alt="CASOR Founder profile placeholder">')+'<div><h2>'+esc(p.name)+'</h2>'+(p.designation?'<p class="founder-designation">'+esc(p.designation)+'</p>':'')+(p.quote?'<p class="founder-quote"><em>“'+esc(p.quote)+'”</em></p>':'')+'<button type="button" id="founderSeeMore">See more</button><div class="founder-more" id="founderBio">'+(p.dateOfBirth?'<p><strong>Date of birth:</strong> '+esc(p.dateOfBirth)+'</p>':'')+(p.foundingYear?'<p><strong>Year CASOR was founded:</strong> '+esc(p.foundingYear)+'</p>':'')+'<p>'+esc(p.bio||'')+'</p></div></div></article>';
+                        document.getElementById('founderSeeMore').addEventListener('click',()=>{const b=document.getElementById('founderBio');b.classList.toggle('open');document.getElementById('founderSeeMore').textContent=b.classList.contains('open')?'See less':'See more'});
+                        const im=document.getElementById('founderThumb');
+                        if(im)im.addEventListener('click',()=>{document.getElementById('founderLargePhoto').src=p.imageUrl;document.getElementById('downloadFounderPhoto').href=p.imageUrl;document.getElementById('founderPhotoModal').classList.add('open')});
+                    }
+                } else {
+                    founderBox.hidden=false;
+                    founderBox.innerHTML='<p class="about-state">The Founder record is not available in the CASOR database. Please check the Founder tab in the master spreadsheet.</p>';
+                }
+            } catch(error) {
+                // Keep a visible diagnostic instead of silently hiding the whole
+                // Founder section when the public API cannot be reached.
+                founderBox.hidden=false;
+                founderBox.innerHTML='<p class="about-state">Founder profile could not be loaded: '+esc(error && error.message ? error.message : 'Unknown API error')+'</p>';
+            }
+            const element = document.getElementById('aboutContent');
+
+            try {
+                const response = await casorJSONP({ action: 'list', module: 'about' });
+                if (!response.ok) throw Error(response.message || 'The API returned an error.');
+
+                const row = (response.rows || [])[0];
+                element.setAttribute('aria-busy', 'false');
+
+                if (row && row.content) {
+                    element.innerHTML = '<div class="about-copy">' + esc(row.content) + '</div>';
+                } else {
+                    element.innerHTML = '<p class="about-state">The CASOR organizational profile has not been published yet.</p>';
+                }
+            } catch (error) {
+                element.setAttribute('aria-busy', 'false');
+                element.textContent = 'Unable to load the About information: ' + (error && error.message ? error.message : 'Unknown error');
+            }
+        })();
+        document.getElementById('closeFounderPhoto').addEventListener('click',()=>document.getElementById('founderPhotoModal').classList.remove('open'));
+        document.getElementById('founderPhotoModal').addEventListener('click',e=>{if(e.target.id==='founderPhotoModal')e.currentTarget.classList.remove('open')});
+    </script>
+</body>
+</html>

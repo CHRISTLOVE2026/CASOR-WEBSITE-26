@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CASOR Nigeria | Ministries</title><link rel="stylesheet" href="css/style.css"><style>
+.catalogue-wrap{max-width:1200px;margin:0 auto;padding:28px 20px 70px}.catalogue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:stretch}.ministry-card{background:#fff;color:#15283c;border:1px solid #e1e7ee;border-radius:18px;padding:24px 20px;box-shadow:0 8px 24px #10243a12;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:245px}.ministry-card .avatar{width:104px;height:104px;border-radius:50%;background:#243449;border:4px solid #e9eef4;margin:0 auto 15px}.ministry-card h2{font-size:19px;line-height:1.35;margin:5px 0 10px;color:#14283d}.ministry-card p{color:#667589;line-height:1.55;margin:0}.catalogue-status{color:#cbd5e1;text-align:center;padding:20px}.cec-divider{grid-column:1/-1;text-align:center;color:#17324b;background:#edf3f8;border-radius:12px;padding:16px;margin:8px 0}.catalogue-error{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:12px;padding:14px;text-align:center}.page-header{padding:32px 18px;text-align:center}.page-header h1{margin:0 0 8px}.navbar ul{align-items:center}@media(max-width:600px){.catalogue-wrap{padding:20px 14px 50px}.catalogue-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.ministry-card{padding:18px 12px;min-height:220px}.ministry-card .avatar{width:82px;height:82px}}
+</style></head><body><header><nav class="navbar"><div class="logo-box"><a href="index.html"><img src="images/casor-logo.jpg" data-default-logo="images/casor-logo.jpg" alt="CASOR logo"></a><div><h1>CASOR NIGERIA</h1><p>Christ Ambassadors Students Outreach</p></div></div><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="Mins.html">Leadership</a></li>
+  </ul></nav></header><section class="page-header"><h1>Ministries &amp; Units</h1><p>Explore the offices and ministries of CASOR Nigeria.</p></section><main class="catalogue-wrap"><div id="catalogueStatus" class="catalogue-status" role="status">Loading ministry positions…</div><section id="ministryCatalogue" class="catalogue-grid" aria-live="polite"></section></main><footer><p>© 2026 CASOR Nigeria</p></footer><script>
+(()=>{'use strict';
+const API='https://script.google.com/macros/s/AKfycbx2D283XPez04vyGjzXqMgcxRHy6McfP7JOe7x4Hus_40po1HHSxytcJxTg0cLF66rP/exec';
+const status=document.getElementById('catalogueStatus'),grid=document.getElementById('ministryCatalogue');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const offline=[
+['President','Oversees the entire fellowship, provides spiritual direction, coordinates executives, and ensures the vision of CASOR Nigeria is fulfilled.'],
+['Vice President','Assists the president in leadership duties and supervises fellowship operations. Handles administrative activities outside the campus.'],
+['Vice President II','Supports departmental coordination and helps execute strategic fellowship activities. Handles administrative activities relating to the School.'],
+['Elect-Com Chairman','The king maker of the fellowship leadership system. Oversees elections, appoints and confirms new executives, and ensures smooth leadership transitions from the president downward.'],
+['General Secretary','Handles official records, meeting minutes, documentation, and fellowship communications.'],
+['Assistant General Secretary','Assists the General Secretary in documentation and administrative coordination.'],
+['Organizing Secretary','Coordinates logistics, event arrangements, and fellowship planning activities.'],
+['Assistant Organizing Secretary','Supports organization of programs, conferences, and fellowship events.'],
+['Sisters Coordinator','Coordinates the sisters fellowship arm and encourages spiritual development among sisters.'],
+['Treasurer','Manages the organization’s finances. Keeps accurate records of all income and expenses, safeguards funds, and prepares financial reports for accountability and transparency.'],
+['Financial Secretary','Handles financial documentation and records. Receives payments, issues receipts, maintains member financial records, and works closely with the Treasurer to ensure accurate bookkeeping.'],
+['Assistant Financial Secretary','Assists to handles financial documentation and records. Receives payments, issues receipts, maintains member financial records, and works closely with the Treasurer to ensure accurate bookkeeping.'],
+['THE HEAD OF THESE OFFICES ABOVE MAKES UP THE CEC.',''],
+['Brothers Coordinator','Oversees the welfare, spiritual growth, and unity of the brothers within the fellowship.'],
+['Assistant Brothers Coordinator','Assists to oversees the welfare, spiritual growth, and unity of the brothers within the fellowship.'],
+['Prayer Coordinator','Leads prayer activities, intercession programs, vigils, and spiritual warfare sessions.'],
+['Assistant Prayer Coordinator','Assists in prayer activities, intercession programs, vigils, and spiritual warfare sessions.'],
+['Bible Study Coordinator','Organizes Bible study teachings, discipleship classes, and scripture growth sessions.'],
+['Assistant Bible Study Coordinator','Assists in the Bible study sessions and campus discipleship activities.'],
+['Sunday School Director','Supervises Sunday school teachings, lesson coordination, and Christian education.'],
+['Assistant Sunday School Director','Assists in managing Sunday school programs and educational activities.'],
+['Evangelism Coordinator','Leads outreach programs, evangelism campaigns, and soul-winning activities.'],
+['Assistant Evangelism Coordinator','Assists in organizing outreach missions and campus evangelism activities.'],
+['Academic Director','Oversees all academic-related activities. Coordinates tutorials, study groups, seminars, and academic support programs to help members excel in their studies.'],
+['Assistant Academic Director','Assists with academic-related activities, tutorials, study groups, seminars, and academic support programs.'],
+['Music Director','Leads the choir ministry, worship sessions, and music administration.'],
+['Assistant Music Director','Assists in choir rehearsals, worship coordination, and music development.'],
+['Technical Director','Oversees media systems, sound equipment, livestreaming, and technical operations.'],
+['Assistant Technical Director','Supports all technical operations and ensures smooth digital ministry activities.'],
+['Drama Coordinator','Oversees gospel drama ministrations, stage productions, and creative presentations.'],
+['Assistant Drama Coordinator','Assists in organizing drama rehearsals and stage ministry activities.'],
+['Welfare Coordinator','Cares for the well-being of members by identifying needs, offering support, and coordinating assistance during times of illness, bereavement, or hardship. Organizes welfare drives, visits, and programs that foster a sense of belonging and care within the organization.'],
+['Assistant Welfare Coordinator','Assists with member welfare, support, assistance, welfare drives, visits, and programs that foster care within the organization.'],
+['Sanitation Secretary','Ensures a clean and healthy environment for all activities. Organizes sanitation exercises, assigns cleaning duties, and promotes hygiene standards during meetings and events.'],
+['Assistant Sanitation Secretary','Assists with sanitation exercises, cleaning duties, and hygiene standards during meetings and events.'],
+['FYB Chairman','Supports final-year members through graduation and transition. Organizes send-off programs, provides guidance on projects/defenses, and ensures they are carried along in fellowship activities.'],
+['Follow-Up Chairman I','Ensures new converts and members are integrated and spiritually nurtured.'],
+['Follow-Up Chairman II','Coordinates member retention and discipleship follow-up programs.'],
+['Follow-Up Chairman III','Oversees welfare tracking and member engagement activities.']
+];
+const norm=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+function draw(rows,source){grid.innerHTML=rows.map(r=>r.position==='THE HEAD OF THESE OFFICES ABOVE MAKES UP THE CEC.'?'<h2 class="cec-divider">'+esc(r.position)+'</h2>':'<article class="ministry-card"><div class="avatar" aria-hidden="true"></div><h2>'+esc(r.position)+'</h2><p>'+esc(r.description)+'</p></article>').join('');status.hidden=true;status.className='catalogue-status';status.textContent=rows.length+' ministry positions available'+(source==='live'?' · connected to CASOR database':' · offline catalogue');}
+// Show the complete known catalogue immediately, without waiting for internet.
+draw(offline.map(([position,description])=>({position,description})),'offline');
+function jsonp(q){return new Promise((resolve,reject)=>{const cb='casorCatalogue'+Math.random().toString(36).slice(2),s=document.createElement('script');const timer=setTimeout(()=>{delete window[cb];s.remove();reject(Error('The ministry catalogue request timed out.'))},12000);window[cb]=v=>{clearTimeout(timer);delete window[cb];s.remove();resolve(v)};s.onerror=()=>{clearTimeout(timer);delete window[cb];s.remove();reject(Error('Could not connect to the ministry catalogue.'))};s.src=API+'?'+new URLSearchParams({...q,callback:cb});document.head.appendChild(s)});}
+jsonp({action:'list',module:'ministryDescriptions'}).then(r=>{if(!r||!r.ok)throw Error(r&&r.message||'The ministry catalogue could not be loaded.');const live=r.rows||[],map=new Map(live.map(x=>[norm(x.position),x]));const merged=offline.map(([position,description])=>{const saved=map.get(norm(position));if(saved)map.delete(norm(position));return {position:saved?.position||position,description:saved?.description||description};});live.forEach(x=>{if(map.has(norm(x.position))){merged.push({position:x.position,description:x.description||''});map.delete(norm(x.position));}});draw(merged,'live');}).catch(()=>{/* Keep the offline catalogue visible when the network is unavailable. */});
+})();
+</script><script src="js/app.js"></script></body></html>

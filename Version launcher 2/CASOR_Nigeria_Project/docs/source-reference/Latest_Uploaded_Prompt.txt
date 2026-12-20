@@ -1,0 +1,708 @@
+Here is the prompt of what we've been building ao far below 👇
+
+MASTER PROJECT CONTEXT PROMPT
+
+CASOR NIGERIA – EXTERNAL WEBSITE, ADMIN DASHBOARD AND CENTRALIZED CONTENT MANAGEMENT SYSTEM
+
+1. PROJECT INTRODUCTION
+
+I am developing a centralized website and content management system for CASOR Nigeria (Christ Ambassadors Students Outreach).
+
+The objective is to build a professional, responsive, externally hosted website supported by Google Sheets and Google Apps Script as its backend.
+
+The project consists of two major parts:
+
+1. Administrative system (Admin Dashboard): A private interface through which authorized administrators can add, edit, delete, and manage organizational information, ministry profiles, programs, books, About information and membership records.
+
+2. Public website (Public Pages): A collection of externally hosted HTML pages through which visitors can access CASOR Nigeria's organizational information, ministries, events, books and membership registration form.
+
+The system was initially developed using Google Apps Script HTML hosting, but was subsequently reorganized so that the HTML pages could be hosted externally while Google Apps Script continued functioning as the backend API.
+
+The central principle is that the public pages and administration dashboard must use the same Google Spreadsheet database. Information submitted or modified through the admin dashboard should automatically reflect on the corresponding public pages.
+
+---
+
+2. PROJECT ARCHITECTURE
+
+The project follows a three-layer architecture:
+
+Layer 1: Frontend – External HTML Website
+
+The frontend consists of independent HTML, CSS and JavaScript files hosted externally.
+
+These files are responsible for:
+
+- Displaying information.
+- Collecting form submissions.
+- Communicating with the backend.
+- Displaying records retrieved from Google Sheets.
+- Allowing visitors to navigate between website pages.
+
+Layer 2: Backend – Google Apps Script
+
+Google Apps Script acts as the API connecting the frontend to the spreadsheet database.
+
+Its responsibilities include:
+
+- Receiving public form submissions.
+- Saving administrative records.
+- Updating existing records.
+- Deleting records.
+- Retrieving records.
+- Managing uploaded images through Google Drive.
+- Providing suggestions for existing organizational information.
+- Managing website settings.
+- Providing public statistics without exposing private membership information.
+
+Layer 3: Database – Google Sheets and Google Drive
+
+Google Sheets stores the structured information, while Google Drive provides storage for uploaded images.
+
+The spreadsheet is the central database. The system should dynamically create columns when new fields are introduced rather than requiring every field to be manually hardcoded into the spreadsheet.
+
+---
+
+3. ADMIN DASHBOARD
+
+The main administrative file is:
+
+"admin/index.html"
+
+This is the CASOR Master Catalog Admin Dashboard.
+
+It contains the following modules:
+
+A. Ministries
+
+The administrator can add and manage individual ministry or leadership profiles.
+
+The fields include:
+
+- Individual name.
+- Zone.
+- Sub-zone.
+- Chapter.
+- Contact information.
+- Position.
+- Session.
+- Description.
+- Quote.
+- Profile image.
+
+Features:
+
+- Add new ministry profiles.
+- Display saved records in a table.
+- Search saved records.
+- Edit existing profiles.
+- Delete records.
+- Upload profile images.
+- Retrieve existing zone, sub-zone, chapter and session suggestions.
+
+Session default:
+
+The session should automatically use the previous year/current year format.
+
+For example, in 2026, the default should be:
+
+"2025/2026"
+
+The session must remain editable so an administrator can enter another session.
+
+B. Programs / Events
+
+This module manages organizational programs and events.
+
+Its fields include:
+
+- Program title.
+- Starting date.
+- Ending date.
+- Automatically calculated duration.
+- Description.
+- Host.
+
+The duration should be calculated from the selected dates, with same-day events counting as one day.
+
+The administrator can add, view, edit and delete events.
+
+The information is stored in the Programs spreadsheet tab and displayed on the public Events page.
+
+C. Books
+
+This module manages CASOR publications and books.
+
+Its fields include:
+
+- Book title.
+- Description.
+- Price.
+- Cover image.
+- Book link.
+
+It also includes a setting that controls whether book prices are displayed on the public website.
+
+The setting is stored in the Settings spreadsheet tab under:
+
+"showBookPrices"
+
+The public Books page must respect this setting.
+
+D. About
+
+This module stores the organizational description and information about CASOR Nigeria.
+
+The system should maintain one main About profile rather than creating a new record every time the administrator updates the content.
+
+The public About page retrieves and displays the saved information.
+
+E. Membership
+
+Membership is different from the other administrative modules.
+
+It is not intended to be another registration form inside the admin dashboard.
+
+The public membership registration page collects the information, while the admin dashboard provides a management interface.
+
+When an administrator clicks Membership:
+
+- Retrieve all submitted membership records.
+- Display the records in a comprehensive table.
+- Include all available membership fields.
+- Provide horizontal and vertical scrolling where necessary.
+- Provide search functionality.
+- Provide Edit functionality.
+- Provide Delete functionality.
+- Allow the administrator to update an existing member's information.
+- Save changes to the same spreadsheet record rather than creating duplicate records.
+
+Membership records must remain private and must not be publicly accessible through the API.
+
+---
+
+4. PUBLIC WEBSITE
+
+The public pages are hosted independently from Google Apps Script.
+
+They communicate with the same backend API and retrieve information from the central Google Spreadsheet.
+
+The public website includes the following files:
+
+A. Home Page – "public/index.html"
+
+This is the main landing page of CASOR Nigeria.
+
+It contains:
+
+- CASOR logo and organizational name.
+- Navigation menu.
+- Hero section.
+- Introduction to CASOR Nigeria.
+- Join Fellowship button linking to the membership registration page.
+- Watch Messages button.
+- Prayer and Worship feature.
+- Campus Evangelism feature.
+- Leadership Development feature.
+- Organizational statistics.
+- Footer.
+
+Dynamic membership statistics:
+
+The original homepage displays:
+
+"100+ Campus Members"
+
+This should become dynamic.
+
+The backend should calculate the number of registered records in the Membership spreadsheet tab and return only the total count.
+
+The homepage should apply this rule:
+
+- If registered members are fewer than 100, display "100+".
+- If registered members are 100 or more, display the actual registered number followed by "+".
+
+Examples:
+
+Actual registered members| Homepage display
+45| 100+
+85| 100+
+100| 100+
+125| 125+
+350| 350+
+
+The homepage must never retrieve or expose individual membership information.
+
+Other homepage statistics, such as the prayer network and outreach program figures, can remain as currently designed unless subsequently requested to become dynamic.
+
+B. About Page – "public/about.html"
+
+This page retrieves the organizational description from the About spreadsheet tab.
+
+When the administrator updates the About information through the dashboard, the public page should display the updated information.
+
+Do not hardcode a separate organizational description when the database already contains the saved content.
+
+C. Ministries Page – "public/ministries.html"
+
+This page dynamically displays ministry and leadership profiles.
+
+It retrieves information from the Ministries spreadsheet tab.
+
+It should display:
+
+- Profile image.
+- Name.
+- Position.
+- Zone and chapter information where appropriate.
+- Description.
+- Quote.
+
+It must provide session selection and default to the previous-year/current-year format.
+
+For example:
+
+"2025/2026"
+
+Changing the session should retrieve the corresponding records.
+
+Do not hardcode ministry profiles.
+
+D. Events Page – "public/events.html"
+
+This page retrieves records from the Programs spreadsheet tab.
+
+It should display:
+
+- Event title.
+- Event description.
+- Host.
+- Starting date.
+- Ending date.
+- Duration.
+
+It should also provide a search facility.
+
+Events should be loaded dynamically rather than manually inserted into the HTML.
+
+E. Books Page – "public/books-dynamic.html"
+
+This page retrieves book information from the Books spreadsheet tab.
+
+It should display:
+
+- Book cover.
+- Book title.
+- Description.
+- Reading or purchase link.
+- Price, when public price display is enabled.
+
+The page must respect the "showBookPrices" setting.
+
+---
+
+5. MEMBERSHIP REGISTRATION PAGE
+
+The public registration page is:
+
+"public/membership.html"
+
+This page is responsible for collecting membership applications.
+
+Its form includes the following sections:
+
+Personal Information
+
+- Full name.
+- Email.
+- Home address.
+
+Location and Chapter
+
+- Zone.
+- Sub-zone.
+- School/chapter.
+- Course of study.
+- Level.
+- Current chapter service status.
+- Position served under CASOR Nigeria.
+- Chapter land/chapel ownership.
+- Chapter secretariat status.
+
+Next of Kin and Family
+
+- Next-of-kin name.
+- Next-of-kin contact.
+- Next-of-kin state of origin.
+- Family/guardian contact.
+
+Banking Details
+
+- Bank name.
+- Account number.
+
+Church and Skills
+
+- Home church.
+- Skill or profession.
+- Suggestions on how the fellowship can grow.
+
+Upload
+
+- Passport/profile picture.
+
+Declaration
+
+- Confirmation that the supplied information is accurate.
+- Agreement to abide by CASOR Nigeria's rules and values.
+
+The form previously contained zonal conference attendance and conference-related fields. These were explicitly removed and should not be reintroduced.
+
+The membership form must:
+
+- Validate required fields.
+- Display a loading indicator during submission.
+- Prevent duplicate submissions while a request is processing.
+- Submit the complete form information to the Apps Script backend.
+- Upload the selected picture through the backend.
+- Display success or error feedback.
+- Reset the form after a successful submission.
+
+The backend should automatically create or extend the Membership spreadsheet headers based on submitted field names.
+
+The admin dashboard must be able to retrieve these records and manage them.
+
+---
+
+6. GOOGLE APPS SCRIPT BACKEND
+
+The main backend file is:
+
+"apps-script/Code.gs"
+
+This file is the central communication point between the external HTML pages, Google Sheets and Google Drive.
+
+The existing implementation uses the deployed Apps Script Web App URL ending in "/exec".
+
+The frontend communicates with the API using:
+
+- JSONP for GET/read requests where necessary to accommodate cross-origin restrictions.
+- POST requests using JSON text/plain payloads for write and administrative operations.
+
+The backend supports the following general operations:
+
+Public operations
+
+- List public records.
+- Retrieve sessions.
+- Retrieve suggestions.
+- Retrieve public settings.
+- Submit membership applications.
+- Retrieve aggregate public statistics.
+
+Administrative operations
+
+- Save records.
+- Update records.
+- Delete records.
+- Retrieve protected membership records.
+- Change administrative settings.
+
+The backend should use the spreadsheet ID and Drive folder ID configured in its existing configuration section.
+
+Do not replace these identifiers with placeholders when making updates to an already working deployment.
+
+---
+
+7. ADMIN SECURITY
+
+Administrative operations require an API key.
+
+The backend reads the key from Google Apps Script Script Properties using the exact property name:
+
+"ADMIN_API_KEY"
+
+The administrator supplies the matching key through the admin dashboard.
+
+The key must not be embedded in the publicly accessible membership, home, ministries, books, About or events pages.
+
+Membership information, especially banking and contact details, must not be exposed through public endpoints.
+
+The public statistics endpoint should return only aggregate information such as the total number of registered members.
+
+---
+
+8. WEBSITE FILE ORGANIZATION
+
+The intended project organization is:
+
+CASOR WEBSITE
+│
+├── apps-script/
+│   └── Code.gs
+│
+├── admin/
+│   └── index.html
+│
+└── public/
+├── index.html
+├── about.html
+├── ministries.html
+├── events.html
+├── books-dynamic.html
+├── membership.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── app.js
+│
+└── images/
+└── casor-logo.jpg
+
+The actual hosting structure may differ, but the relative links and image paths must be consistent.
+
+The public pages must link to one another through the navigation menu.
+
+The home page should link to:
+
+- About.
+- Ministries.
+- Events.
+- Books.
+- Membership registration.
+
+Contact functionality is not currently part of the requested implementation and should not be added unless explicitly requested.
+
+---
+
+9. DEVELOPMENT HISTORY AND HOW THE SYSTEM EVOLVED
+
+The project was developed progressively.
+
+Stage 1 – Initial administrative catalog
+
+A Google Apps Script-based administrative catalog was created to manage organizational information.
+
+It contained separate modules for ministries, programs/events, books and About information.
+
+Stage 2 – Dynamic spreadsheet structure
+
+The system was designed so that submitted form fields could automatically create corresponding spreadsheet headers.
+
+This was intended to reduce the need to manually define every spreadsheet column.
+
+Stage 3 – External hosting architecture
+
+The project was reorganized so the HTML pages could operate independently on an external hosting platform.
+
+Google Apps Script was retained as the backend API, while Google Sheets remained the database.
+
+Stage 4 – Membership registration
+
+A dedicated public membership registration form was developed.
+
+It was connected to the backend so membership information could be stored in the Membership spreadsheet tab.
+
+Conference attendance and conference-related fields were subsequently removed.
+
+Stage 5 – Membership administration
+
+The admin dashboard was extended so administrators could view, search, edit and delete submitted membership records.
+
+Membership was designed as a record-management module, not another registration form.
+
+Stage 6 – Dynamic public pages
+
+Separate public-facing pages were developed for:
+
+- Home.
+- About.
+- Ministries.
+- Events.
+- Books.
+
+These pages retrieve their content from the shared spreadsheet database.
+
+Stage 7 – Dynamic homepage membership count
+
+The homepage was designed to retrieve the total membership count without exposing private membership records.
+
+The display rule uses a minimum presentation of "100+" until the actual number reaches or exceeds 100.
+
+Stage 8 – Session and settings management
+
+The ministry session default was changed to the previous-year/current-year format.
+
+The Books module also supports a setting that determines whether book prices are visible publicly.
+
+---
+
+10. IMPORTANT DEVELOPMENT RULES FOR FUTURE WORK
+
+When continuing this project, observe these instructions:
+
+1. Always inspect the existing HTML and Apps Script files before making modifications.
+
+2. Do not unnecessarily rewrite a working backend.
+
+3. Do not change the spreadsheet structure, sheet names, deployment URL or existing Script Properties without understanding their existing implementation.
+
+4. Preserve existing features when introducing new ones.
+
+5. Keep the admin dashboard and public website as separate frontend applications.
+
+6. Ensure every public page reads from the same central spreadsheet.
+
+7. Never expose individual membership records through public endpoints.
+
+8. Ensure membership edit and delete operations affect the original spreadsheet record.
+
+9. Use dynamically generated fields and spreadsheet headers where appropriate.
+
+10. Keep the pages responsive and professional on desktop and mobile.
+
+11. Avoid unnecessary libraries and frameworks.
+
+12. Do not introduce duplicate JavaScript variables, functions or conflicting API configurations.
+
+13. When a backend modification is necessary, identify exactly which function must be modified and explain whether a new Apps Script deployment is required.
+
+14. Provide complete, corrected, copy-and-paste-ready files whenever code changes are requested.
+
+15. Do not provide incomplete code snippets when the requested deliverable is a complete HTML or Apps Script file.
+
+16. Do not invent backend functionality. Verify that the relevant endpoint and operation actually exist before connecting a frontend feature to them.
+
+17. Maintain the existing CASOR visual identity and professional appearance.
+
+18. Keep all existing working functionality intact unless the user explicitly requests its removal.
+
+---
+
+11. REFERENCE FILES TO USE
+
+When these files are supplied, treat them as the authoritative implementation references.
+
+ADMIN FILES
+
+- "admin/index.html" – Master Catalog administration dashboard.
+- "apps-script/Code.gs" – Google Apps Script backend.
+
+PUBLIC FILES
+
+- "public/index.html" – Home page.
+- "public/about.html" – About page.
+- "public/ministries.html" – Ministries and leadership page.
+- "public/events.html" – Programs and events page.
+- "public/books-dynamic.html" – Books page.
+- "public/membership.html" – Membership registration page.
+
+SUPPORTING FILES
+
+- "public/css/style.css"
+- "public/js/app.js"
+- "public/images/casor-logo.jpg"
+- Existing setup instructions and spreadsheet configuration.
+
+If some files are missing, request them rather than assuming their exact implementation.
+
+---
+
+12. EXPECTED UNDERSTANDING BEFORE MAKING ANY NEW CHANGES
+
+Before modifying anything, demonstrate that you understand:
+
+- How the admin dashboard communicates with Google Apps Script.
+- How Google Apps Script reads and writes to Google Sheets.
+- How the public pages retrieve the stored information.
+- How the membership form submits records.
+- How the admin membership table retrieves and manages those records.
+- How uploaded images are stored and displayed.
+- How the session default is generated.
+- How the homepage retrieves the membership count without exposing private information.
+- How the book-price visibility setting works.
+- Which operations require administrative authorization and which are public.
+
+If a requested feature requires a backend modification, clearly explain why before making it.
+
+FINAL OBJECTIVE
+
+The goal is to maintain and progressively improve a unified CASOR Nigeria digital platform in which:
+
+- Administrators manage organizational information from one central dashboard.
+- Members submit their information through a dedicated public registration form.
+- All information is stored in a centralized Google Sheets database.
+- Public pages automatically reflect changes made through the admin dashboard.
+- Membership information remains protected.
+- The website is responsive, professional, reliable and easy to maintain.
+
+Work with the existing implementation as the foundation. Do not start the project from scratch or replace its architecture without explicit approval.
+
+And below is what 8 want you to do now as to improve it 👇👇😊
+
+*PROJECT REQUIREMENT - IMPROVED VERSION*
+
+Please update the system based on the requirements below. Do not remove any existing functionality.
+
+*1. MINISTRIES HTML PAGE*
+- Retain the default offline list exactly as it was before.
+- Add a new select/filter button that allows users to choose the level of leadership to view: *National, Zone, Sub-Zone.*
+
+*2. MEMBERSHIP PAGE*
+- Display all members based on *session and hierarchy*.
+- The default session should be set to *2025/2026*.
+- The hierarchy display logic should be:
+    - National > Shows all leadership in the Zones
+    - Zone (e.g., South-South Zone) > Shows its Sub-Zones
+    - Sub-Zone > Shows its Chapters
+  In that order, top to bottom.
+
+*3. EVENTS & NOTIFICATIONS SECTION*
+- Beside the Events section, add a notification area for *Upcoming Programs*.
+- By default, display *only upcoming programs*.
+- Add a button labeled *"Display Previous Programs"* - only when this is clicked should past programs show.
+
+*4. STUDENT REGISTRATION SYSTEM*
+- Create an inner sub-spreadsheet/database table specifically for collecting students' registration data.
+- Create a public HTML page/form that allows students to add/register their data into this sheet.
+
+*5. ADMIN CONTROLS FOR REGISTRATION*
+- In the Admin HTML page, add a dedicated div/section that allows the admin to:
+    - Enable or Disable student registration
+    - Edit registered data
+    - Clear/delete registered data
+
+*6. PUBLIC EXECUTIVE ENTRY FORM*
+- Create a public entry form for *National, Zonal, and Sub-Zonal Executives*.
+- This form should *ONLY support entering/adding* new executives.
+- It must *NOT allow editing or deleting* from the public side.
+
+*7. EVENT DATABASE & EMAIL AUTOMATION*
+- Structure the Event Database such that:
+    - When a new event is entered, an automatic email notification is sent to *all members* informing them of the program.
+    - When an event status is changed to Cancelled or On Hold, an automatic email notification is also sent to all members.
+- For each event entry in the Admin page, add a dropdown action button with the following options: *Cancel, Suspend, Resume, Delete.*
+
+*8. PROGRAM APPROVAL SYSTEM*
+- Add a small circular approval button for senior officers to indicate they have approved a program.
+- This approval button should be available in the *Admin Page* for logged-in admins/officers.
+- When a user approves a program, the system should automatically capture and add their *Name, Email, and Designation* to an approval list for that specific program.
+
+*9. ADMIN AUTHENTICATION & AUDIT TRAIL*
+- Add *Sign Up and Login* functionality to the Admin Page.
+- The system must track who accessed the admin page and who made changes.
+- Any change that affects the database must be logged with the details of who made it (audit trail - name/email/timestamp of the person).
+
+*10. PUBLIC DISPLAY OF APPROVAL STATUS*
+- On the public Event HTML page, the small circular approval icon should be visible.
+- When clicked, it should display a dropdown list of all persons who approved that program (Name, Email, Designation).
+- Color logic for the approval icon:
+    - *Faded Red:* No approval yet
+    - *Green:* Approved (1-3 approvals)
+    - *Blue:* More than 3 approvals
+
+*11. GENERAL*
+- The Admin Page should be the central control point for everything mentioned above.
+
+So in addition to the script I just pasted above, just to interpret what is happening here. I want that ministry should, okay, for instance, let's start with the event, where we have, um, event, the link in the homepage, you know. I want that by the side there should be a notification icon that tells how many upcoming, not past, but has upcoming events. All right? So especially if the user has not opened it before, okay? Especially if the user has not opened it. So maybe it should be showing something like two different colors: a color telling that it's an upcoming event and the user has not opened it to view it. Then if the user has opened it, it should now change color, but that icon telling the user that the program is on, seasonal program is coming, should be showing. All right? And I'm saying that when the user clicks on— so that notification is not clickable, it will just be there. But for the link, when the user clicks on the event link, it opens up the page that tells the user to every event that they have, you know, the event of this, but what should be seen there is that the immediate events. Please, I want you to also, we're going to restyle, add a better styling to the event stuff we have. It's too local, right? Make it beautiful. Then I said that in the events page, or each event, there should be a kind of tick, by the... But by each of these, we decide maybe at the end, at the end of it, position left, at the very left, right, at the end, at the end of the screen. So when the user clicks on it, it should show how many people, who the people that have approved this program. So the reason for that tick is so that the program, it can be traced who gave approval for this program, right? So for the tick, it should show. I mentioned the color there, right, when it shows the approval, and all that. So that's for the approval for the tick. Okay. Then for the public admin HTML, that one is like from there the user can, it's going to be sent to only executives that form part within the hierarchy of the national level, zonal level, and then the sub-zonal level. So the serving leaders, executives, fill in their details. They can add their name, their position, their every other thing: photos, just as the previous, zone, sub-zone, phone number, and code, except that they can't change or add a description, right? They can't change or add a description. And that public admin page can only enter data, can only add, but cannot remove nor edit. So you can't edit, but it can only be used to submit. So that's what that public admin is going to be for. It's going to be, and it's only going to be used to enter leadership details. So you can't use it to enter book, unlike the normal public, unlike the normal admin experiment page, which you can use to enter in. You can use for a ministry, for a book, for events, you know, there's other things like... It's about proposition, handling, and working for ministries to user can link it inside the ministry he or she belongs to. As per, when I say ministry, I don't mean church. I mean office position: president, secretary, PA, all those kind of things. Then I think I should also, it should also have a feature for allowing events. So let's say the user should have an event, okay? An event, an event. So two things, unlike the main admin page that has all the ministries, about, events, and other things. This one we only have ministry and events. Meanwhile, I want that from the main admin HTML page, there should be a control session, controller that should help to turn off, disable that event, disable the public admin event, so that the user can only have access to ministries. Because sometimes we want to prevent the general public user of that main public admin page to be able to enter into events. So in order to save ourselves the trouble of having to record and re-upload or re-host, we just turn it off, disable it, so that that feature will be, and it will tell that this feature is not available for now, until it is turned on again from the main admin HTML page. All right, so that's for that. Then another thing that is left is the, I spoke about several other things, like the, I said it should have a feature where you should be able to add programs, right? And in the program, the user should be able to check if they registered before. So one way the user can check that is by phone number. So I will build that more later anyway, but for now let's start with what we have, okay? Also, another same that ministry that. When user click on ministry, in the index page, in public index page, it should display, especially the user is offline. So maintain the normal ministry stuff that are there, maintain there. There should be a button. A button that says, okay, see face of, pieces of the data, something like that. So that it is when that button is clicked, it will now load. Since today's own, the datas that have been submitted in the portal.

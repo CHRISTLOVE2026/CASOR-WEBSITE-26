@@ -1,0 +1,185 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    line-height:1.6;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#020617;
+    flex-wrap:wrap;
+}
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-box img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.navbar ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+    flex-wrap:wrap;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:gold;
+}
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), var(--casor-hero-logo, url('../images/casor-logo.jpg'));
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content h2{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+}
+
+.hero-buttons{
+    margin-top:30px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:gold;
+    font-weight:bold;
+    margin:10px;
+}
+
+.secondary{
+    background:transparent;
+    border:2px solid gold;
+    color:white;
+}
+
+.features,
+.grid-section,
+.stats,
+.events-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:80px 8%;
+}
+
+.card,
+.stat-box,
+.event-card,
+.leader-card{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.card:hover,
+.event-card:hover,
+.leader-card:hover{
+    transform:translateY(-10px);
+}
+
+.page-header{
+    padding:100px 20px 40px;
+    text-align:center;
+}
+
+.page-header h1{
+    font-size:4rem;
+}
+
+.page-content,
+.contact-form-section{
+    padding:60px 8%;
+}
+
+.contact-form{
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:20px;
+    border:none;
+    border-radius:10px;
+}
+
+.avatar{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:gold;
+    margin:auto auto 20px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#020617;
+}
+
+@media(max-width:768px){
+
+    .hero-content h2{
+        font-size:2.5rem;
+    }
+
+    .page-header h1{
+        font-size:2.5rem;
+    }
+
+    .navbar{
+        justify-content:center;
+        gap:20px;
+    }
+
+}/* Shared brand fallback when no hosted logo has been configured yet. */
+.logo-box{display:flex;align-items:center;gap:12px;min-width:0}.logo-box img{width:58px;height:58px;object-fit:contain;flex:0 0 58px}.casor-logo-fallback{width:58px;height:58px;flex:0 0 58px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#10243a,#1b3b59);border:2px solid #d5a84b;color:#f4d58b;font-weight:900;font-size:30px;box-shadow:0 4px 14px #10243a25}
+
+/* CASOR logo: offline image-folder default, replaced by the database logo when available. */
+:root{--casor-hero-logo:url('../images/casor-logo.jpg')}
+.hero{background-image:linear-gradient(rgba(0,0,0,.70),rgba(0,0,0,.70)),var(--casor-hero-logo);background-size:cover;background-position:center;background-repeat:no-repeat}

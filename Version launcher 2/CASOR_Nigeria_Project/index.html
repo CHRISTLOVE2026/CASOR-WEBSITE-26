@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASOR Nigeria | Official Website</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.event-notice{display:inline-flex;gap:7px;align-items:center;padding:8px 12px;border-radius:999px;background:#334155;color:#e2e8f0;font-size:13px;font-weight:700;cursor:default;user-select:none;pointer-events:none;white-space:nowrap}.event-notice.unread{background:#7f1d1d;color:#fee2e2;box-shadow:0 0 0 3px #fecaca55}.event-notice.seen{background:#14532d;color:#dcfce7}.event-notice strong{font-variant-numeric:tabular-nums}.event-notice .dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}</style></head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo-box">
+            <img class="casor-site-logo" src="images/casor-logo.jpg" data-default-logo="images/casor-logo.jpg" alt="CASOR Logo">
+            <div>
+                <h1>CASOR NIGERIA</h1>
+                <p>Christ Ambassadors Students Outreach</p>
+            </div>
+        </div>
+
+        <div class="event-notice" id="birthdayNotice" style="margin-top:8px" aria-live="polite"><span class="dot" aria-hidden="true"></span> Upcoming birthdays <strong id="birthdayCount" class="birthday-count-badge">—</strong> <a href="birthdays.html" style="color:inherit;font-weight:700">See birthdays</a></div>
+        <div class="event-notice" id="eventNotice" aria-live="polite" title="Number of upcoming programmes"><span class="dot" aria-hidden="true"></span> Upcoming programmes: <strong id="upcomingCount">—</strong></div>
+        <ul>
+          
+            <li><a href="index.html">Home</a></li>
+          
+          
+            <li><a href="ministries.html">Ministries</a></li>
+          
+            <li><a href="structure.html">structure</a></li>
+            
+            <li><a href="birthdays.html">Birthdays</a></li>
+          
+            <li><a href="events.html" id="eventsNavLink">Events</a></li>
+          
+            <li><a href="Mins.html">Leadership</a></li>
+          
+            <li><a href="posts.html">Posts</a></li>
+          
+            <li><a href="books-dynamic.html">Books</a></li>
+          
+            <li><a href="about.html">About</a></li>
+          
+            <li id="executiveEntryNavItem"><a href="executive-entry.html">Executive Entry</a></li>
+            
+            <li><a href="admin/index.html">Admin Login</a></li>
+          
+        </ul>
+    </nav>
+</header>
+<style>.birthday-count-badge{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#d5a84b;color:#10243a;font-size:13px;font-weight:800;margin:0 5px}</style>
+
+<section class="hero" id="homeHero">
+    <div class="hero-content">
+        <h2>RAISING KINGDOM AMBASSADORS ACROSS CAMPUSES</h2>
+        <p>
+            CASOR Nigeria is a Christian campus fellowship focused on discipleship,
+            leadership, worship, evangelism, prayer, and spiritual transformation.
+        </p>
+
+        <div class="hero-buttons">
+            <button><a href="membership.html" style="text-decoration: none;">Join Fellowship</a></button>
+            <button class="secondary">Watch Messages</button>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <h3>Prayer & Worship</h3>
+        <p>
+            Building students spiritually through prayer meetings and worship gatherings.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Campus Evangelism</h3>
+        <p>
+            Reaching campuses with the gospel of Jesus Christ.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Leadership Development</h3>
+        <p>
+            Raising godly leaders for kingdom impact and national transformation.
+        </p>
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2 id="memberCount">—</h2>
+        <p>Campus Members</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Prayer Network</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Outreach Programs</p>
+    </div>
+
+</section>
+
+<section id="developerProfile" class="developer-profile" hidden aria-label="Website developer profile">
+  <div class="developer-inner"><img id="developerPhoto" alt="Developer profile photo" hidden><div><p class="developer-kicker">Website developer</p><h2 id="developerName"></h2><p id="developerDesignation"></p><p id="developerDescription"></p></div></div>
+</section>
+<div id="developerPhotoModal" class="developer-photo-modal" role="dialog" aria-modal="true"><button type="button" id="closeDeveloperPhoto">Close</button><img id="developerLargePhoto" alt="Developer portrait"><a id="downloadDeveloperPhoto" download="casor-developer-photo.jpg">Download photo</a></div>
+<style>.developer-photo-modal{display:none;position:fixed;inset:0;background:#07111df0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}.developer-photo-modal.open{display:flex}.developer-photo-modal img{max-width:90vw;max-height:78vh;object-fit:contain;border-radius:14px}.developer-photo-modal button,.developer-photo-modal a{padding:10px 14px;border:0;border-radius:8px;background:#fff;color:#10243a;text-decoration:none;cursor:pointer}.developer-profile{background:#111d31;color:#fff;padding:12px 3%;border-top:1px solid #334155}.developer-inner{max-width:900px;margin:auto;display:flex;flex-direction:row;align-items:center;gap:14px}.developer-inner img{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;border:2px solid #d4af37;background:#fff;cursor:zoom-in}.developer-inner img[hidden]{display:none}.developer-inner>div{min-width:0;flex:1}.developer-kicker{color:#d4af37;text-transform:uppercase;letter-spacing:.10em;font-size:10px;font-weight:700;margin:0 0 3px}.developer-inner h2{font-size:clamp(13px,2.2vw,20px);line-height:1.2;margin:2px 0 4px;overflow-wrap:anywhere}.developer-inner p{margin:2px 0;color:#e2e8f0;font-size:clamp(10px,1.7vw,15px);line-height:1.35;overflow-wrap:anywhere}.developer-inner #developerDescription{color:#e2e8f0;line-height:1.35;max-width:760px;white-space:pre-line}@media(max-width:600px){.developer-profile{padding:9px 12px}.developer-inner{flex-direction:row;align-items:center;gap:10px}.developer-inner img{width:54px;height:54px;flex-basis:54px}.developer-kicker{font-size:9px}.developer-inner h2{font-size:13px}.developer-inner p{font-size:11px}}</style>
+<footer>
+    <p>
+        © 2026 CASOR Nigeria — Christ Ambassadors Students Outreach.
+    </p>
+</footer>
+
+<script>
+(()=>{const API='https://script.google.com/macros/s/AKfycbx2D283XPez04vyGjzXqMgcxRHy6McfP7JOe7x4Hus_40po1HHSxytcJxTg0cLF66rP/exec';
+const notice=document.getElementById('eventNotice'),count=document.getElementById('upcomingCount'),seenKey='casorEventsLastViewedAt';
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='casorHome'+Math.random().toString(36).slice(2),el=document.createElement('script');const timer=setTimeout(()=>{delete window[cb];el.remove();reject(Error('Request timed out'))},15000);window[cb]=r=>{clearTimeout(timer);delete window[cb];el.remove();resolve(r)};el.onerror=()=>{clearTimeout(timer);delete window[cb];el.remove();reject(Error('Could not load CASOR data'))};el.src=API+'?'+new URLSearchParams({...params,callback:cb});document.body.appendChild(el)})}
+function markViewed(){try{localStorage.setItem(seenKey,new Date().toISOString())}catch(_){}}
+document.getElementById('eventsNavLink')?.addEventListener('click',markViewed);
+jsonp({action:'publicSettings'}).then(r=>{if(r.ok&&r.logoUrl){document.querySelectorAll('.casor-site-logo').forEach(img=>img.src=r.logoUrl);document.documentElement.style.setProperty('--casor-hero-logo','url(\"'+r.logoUrl.replace(/\"/g,'%22')+'\")')}const portalItem=document.getElementById('executiveEntryNavItem');if(portalItem)portalItem.hidden=!r.executivePortalEnabled;}).catch(()=>{});
+jsonp({action:'developerProfile'}).then(r=>{const section=document.getElementById('developerProfile');if(!r||!r.ok||!r.visible){section.hidden=true;return;}const p=r.profile||{};const defaultProfile={name:'OFUOMADEGA DIFFERENCE',designation:'DEVELOPER',description:'SOUTH-SOUTH ZONAL PRESIDENT\n2025/2026 SESSION'};document.getElementById('developerName').textContent=p.name||defaultProfile.name;document.getElementById('developerDesignation').textContent=p.designation||defaultProfile.designation;document.getElementById('developerDescription').textContent=p.description||defaultProfile.description;const photo=document.getElementById('developerPhoto'),large=document.getElementById('developerLargePhoto'),download=document.getElementById('downloadDeveloperPhoto');const localDeveloperPhoto='images/developer-profile.jpg';const photoVisible=p.photoVisible!==false;const chosenPhoto=p.photoUrl||localDeveloperPhoto;if(!photoVisible){photo.hidden=true;photo.removeAttribute('src');}else{photo.hidden=false;photo.referrerPolicy='no-referrer';photo.onload=()=>{photo.hidden=false;};photo.onerror=()=>{if(p.photoFallbackUrl&&photo.src!==p.photoFallbackUrl){photo.src=p.photoFallbackUrl;}else if(photo.src!==new URL(localDeveloperPhoto,location.href).href){photo.src=localDeveloperPhoto;}else{photo.hidden=true;}};photo.src=chosenPhoto;photo.onclick=()=>{const src=photo.currentSrc||chosenPhoto;large.src=src;download.href=src;document.getElementById('developerPhotoModal').classList.add('open')}}section.hidden=false;}).catch(()=>{document.getElementById('developerProfile').hidden=true;});
+document.getElementById('closeDeveloperPhoto').addEventListener('click',()=>document.getElementById('developerPhotoModal').classList.remove('open'));document.getElementById('developerPhotoModal').addEventListener('click',e=>{if(e.target.id==='developerPhotoModal')e.currentTarget.classList.remove('open')});
+jsonp({action:'list',module:'programs'}).then(r=>{if(!r.ok)throw Error(r.message);const now=new Date(),rows=(r.rows||[]).filter(x=>String(x.status||'Active')==='Active'&&(x.startDate&&new Date(x.startDate+'T23:59:59')>=now));count.textContent=rows.length;let seen='';try{seen=localStorage.getItem(seenKey)||''}catch(_){}const seenAt=Date.parse(seen);const unseen=rows.some(x=>{const stamp=Date.parse(x.submittedAt||x.updatedAt||'');return Number.isFinite(stamp)&&(!Number.isFinite(seenAt)||stamp>seenAt)});notice.classList.toggle('unread',rows.length>0&&unseen);notice.classList.toggle('seen',rows.length>0&&!unseen);notice.title=unseen?'New upcoming programme(s) you have not viewed':'Upcoming programme count';}).catch(()=>{count.textContent='—'});
+jsonp({action:'birthdays'}).then(r=>{if(r&&r.ok)document.getElementById('birthdayCount').textContent=Number(r.total||0)}).catch(()=>{document.getElementById('birthdayCount').textContent='—'});
+jsonp({action:'stats'}).then(r=>{if(r.ok){const n=Number(r.memberCount||0),base=Number(r.baseline||100),threshold=Number(r.threshold||100);document.getElementById('memberCount').textContent=(n<threshold?base:n).toLocaleString()+'+'}}).catch(()=>{});
+})();
+</script><script src="js/app.js"></script>
+</body>

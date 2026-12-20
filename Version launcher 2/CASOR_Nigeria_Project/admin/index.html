@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>CASOR Master Catalog Admin</title>
+  <style>
+    :root{--navy:#10243a;--navy2:#1b3b59;--gold:#d5a84b;--ink:#182433;--muted:#687789;--line:#e5eaf0;--paper:#f4f7fb;--white:#fff;--red:#b42318;--green:#16794b}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    .top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:34px max(22px,calc((100% - 1180px)/2))}
+    .top small{color:#e8c879;letter-spacing:2px;font-weight:700;text-transform:uppercase}.top h1{font-size:clamp(27px,4vw,42px);margin:10px 0 8px}.top p{margin:0;color:#d5e0eb;max-width:760px;line-height:1.6}
+    main{max-width:1180px;margin:28px auto;padding:0 20px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.intro h2{margin:0 0 6px;font-size:23px}.intro p{margin:0;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .module{border:1px solid var(--line);border-radius:17px;background:#fff;padding:22px;text-align:left;cursor:pointer;min-height:150px;transition:.2s;box-shadow:0 5px 20px #152a3d08}
+    .module:hover,.module.active{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px #152a3d12}.module.active{outline:2px solid #d5a84b44}
+    .module .ico{width:43px;height:43px;border-radius:13px;background:#f8f0df;color:#8c641c;display:grid;place-items:center;font-size:22px;margin-bottom:15px}
+    .module strong{display:block;font-size:19px;color:var(--navy);margin-bottom:6px}.module span{font-size:13px;color:var(--muted);line-height:1.45}
+    .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:22px;padding:24px;box-shadow:0 8px 26px #152a3d08}.panel.show{display:block}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}.panel-head h2{margin:0;font-size:22px;color:var(--navy)}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .switchline{display:flex;align-items:center;gap:10px;color:#34465a;font-weight:650;font-size:14px}.switchline input{width:19px;height:19px;accent-color:var(--navy)}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+    label{font-size:13px;font-weight:700;color:#34465a}input,select,textarea{width:100%;border:1px solid #d8e0e9;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#b88a35;box-shadow:0 0 0 3px #d5a84b22}textarea{min-height:110px;resize:vertical}
+    input[type=file]{padding:9px;background:#fafbfd}.hint{font-size:12px;color:var(--muted);line-height:1.4}.preview{width:100px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none;background:#f4f6f8}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--navy);color:white}.secondary{background:#eef2f6;color:#34465a}.danger{background:#fff0ef;color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}
+    .date-toggle{border:1px solid #d8e0e9;border-radius:11px;background:#f8fafc;color:var(--navy);padding:13px 15px;text-align:left;font-weight:750;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%}
+    .date-panel{display:none;border:1px solid var(--line);border-top:0;border-radius:0 0 11px 11px;padding:15px;background:#fcfdff}.date-panel.open{display:block}
+    .date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duration{margin-top:13px;padding:11px 13px;background:#edf7f0;border-radius:9px;color:#17643f;font-size:14px;font-weight:750}
+    .tablewrap{display:none;margin-top:22px}.tablewrap.show{display:block}.tabletop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.tabletop h3{margin:0;color:var(--navy)}.search{max-width:280px}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:650px}table{border-collapse:collapse;width:100%;min-width:900px;background:white}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px;vertical-align:middle;max-width:300px}th{background:#f4f7fa;color:#45566a;position:sticky;top:0;z-index:1}td img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #e6ebf0;background:#f5f6f8;display:block}td .mini{padding:7px 10px;font-size:12px;margin:2px}.celltext{white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:auto}
+    .empty{text-align:center;color:var(--muted);padding:25px}.status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;font-size:13px}.status.show{display:block}.status.ok{background:#eaf7f0;color:var(--green)}.status.err{background:#fff0ef;color:var(--red)}
+    .loading{display:none;color:var(--muted);font-size:13px}.loading.show{display:inline}footer{text-align:center;color:#8a96a4;font-size:12px;padding:24px}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.top{padding:28px 20px}.cards{grid-template-columns:1fr 1fr;gap:9px}.module{padding:15px;min-height:135px}.module strong{font-size:16px}.module span{font-size:12px}.panel{padding:17px}.formgrid,.date-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.intro{display:block}.intro p{margin-top:7px}}
+  .mini-status{width:auto;min-width:115px;padding:7px;font-size:12px;border-radius:8px;border:1px solid #d8e0e9;margin:2px}
+ [hidden]{display:none!important}.password-toggle{margin-top:5px;padding:5px 9px;border:1px solid #ccd5df;border-radius:7px;background:#f7f9fc;color:#123c58;font-size:12px;cursor:pointer}
+.reset-code-panel{margin:14px 0;padding:16px;border:1px solid #d6b65b;border-left:5px solid #b58a20;border-radius:12px;background:#fffdf5;color:#17283a;display:grid;gap:10px}.reset-code-panel[hidden]{display:none}.reset-code-panel p{margin:4px 0;color:#40536a}.reset-code-text{display:block;user-select:all;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;border:1px solid #cbd5e1;border-radius:8px;background:#f1f5f9;color:#10243a;font-size:1.15rem;font-weight:800;letter-spacing:.08em}.reset-code-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <small>Content administration · External hosting</small>
+  <h1>Master Catalog</h1>
+  <p>A central workspace to add, update, review and manage ministry profiles, upcoming programs, books and organizational information.</p>
+</header>
+<section id="adminLoginPanel" style="max-width:560px;margin:28px auto;padding:24px;background:#fff;border:1px solid #e5eaf0;border-radius:18px;box-shadow:0 8px 26px #152a3d08">
+  <h2 style="margin:0 0 8px;color:#10243a">Administrator sign in</h2>
+  <p style="color:#687789;margin:0 0 18px">Only designated officers and the exclusive developer master account can access this dashboard. Any active designated officer may invite another officer; only the Primary Admin and Developer can view or manage the officer directory.</p>
+  <form id="adminLoginForm" style="display:grid;gap:12px">
+    <label>Email address<input id="adminEmail" type="email" required autocomplete="username"></label>
+    <label>Password<input id="adminPassword" type="password" required autocomplete="current-password"><button type="button" class="password-toggle" data-password-target="adminPassword" aria-label="Show password">Show password</button></label>
+    <label id="activationNameWrap" style="display:none">Full name for first-time activation<input id="activationName" type="text" autocomplete="name"></label>
+    <label id="inviteCodeWrap" style="display:none">One-time activation code<input id="inviteCode" type="text" autocomplete="one-time-code"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">Sign in</button><button class="btn secondary" id="activateAdminBtn" type="button">Activate designated account</button></div>
+    <button class="btn secondary" id="forgotPasswordBtn" type="button">Have a reset code?</button>
+    <div id="resetPanel" style="display:none;border:1px solid #e5eaf0;border-radius:12px;padding:14px;display:none;gap:9px"><p class="hint">If you have forgotten your password, contact the Primary Admin or Developer. They can issue a temporary password from the Designated Officers table; you must change it immediately after signing in. Enter the one-time reset code given to you by the Primary Admin or Developer. The code is not emailed.</p><label>Verification code<input id="resetCode" autocomplete="one-time-code"></label><label>New password<input id="resetNewPassword" type="password" minlength="12"><button type="button" class="password-toggle" data-password-target="resetNewPassword" aria-label="Show password">Show password</button></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" id="requestResetBtn" type="button" style="display:none">Request reset code</button><button class="btn primary" id="completeResetBtn" type="button">Reset password</button></div><p id="resetStatus" role="status"></p></div>
+    <p id="loginStatus" role="status" style="margin:0;color:#b42318"></p>
+  </form>
+</section>
+<main id="adminWorkspace" style="display:none">
+  <div class="intro"><div><h2>Add or Edit Data</h2><p id="signedInAs">Select a category to open its form and manage saved records.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" id="siteSettingsToggle" type="button">Platform settings</button><button class="btn secondary" id="changePasswordBtn" type="button">Change password</button></div></div><div id="passwordPanel" style="display:none;background:#fff;border:1px solid #e5eaf0;border-radius:14px;padding:18px;margin-bottom:20px;max-width:560px"><form id="passwordForm" style="display:grid;gap:10px"><label>Current password<input id="currentPassword" type="password" required><button type="button" class="password-toggle" data-password-target="currentPassword" aria-label="Show password">Show password</button></label><label>New password<input id="newPassword" type="password" minlength="12" required><button type="button" class="password-toggle" data-password-target="newPassword" aria-label="Show password">Show password</button></label><button class="btn primary" type="submit">Update password</button><p id="passwordStatus" role="status"></p></form></div>
+  <section class="cards" aria-label="Catalog categories">
+    <button class="module" data-module="ministries"><div class="ico">✦</div><strong>Leadership Records</strong><span>People, chapters, positions and ministry profiles</span></button>
+    <button class="module" data-module="ministerialStaff"><div class="ico">◉</div><strong>Ministerial Staff</strong><span>Manage training secretaries and other ministerial staff separately</span></button>
+    <button class="module" data-module="ministryDescriptions"><div class="ico">✧</div><strong>Ministry Positions</strong><span>Manage office titles and their approved descriptions</span></button>
+    <button class="module" data-module="programs"><div class="ico">▣</div><strong>Programs / Events</strong><span>Upcoming programs, dates, hosts and details</span></button>
+    <button class="module" data-module="books"><div class="ico">▤</div><strong>Books</strong><span>Book details, cover images and reading links</span></button>
+    <button class="module" data-module="about"><div class="ico">◎</div><strong>About</strong><span>Organizational profile and long-form information</span></button>
+    <button class="module" data-module="founder"><div class="ico">★</div><strong>Founder Profile</strong><span>Manage the single public founder profile and photo</span></button>
+    <button class="module" data-module="posts"><div class="ico">▧</div><strong>Community Posts</strong><span>Review and manage published ambassador posts</span></button>
+    <button class="module" data-module="membership"><div class="ico">♙</div><strong>Membership</strong><span>View and manage submitted membership forms</span></button>
+    <button class="module" data-module="students"><div class="ico">🎓</div><strong>Student Registrations</strong><span>Review, edit and delete student registration records</span></button>
+    <button class="module" data-module="audit"><div class="ico">◷</div><strong>Audit Trail</strong><span>Review administrator access and database changes</span></button>
+    <button class="module" data-module="admins"><div class="ico">♜</div><strong>Designated Officers</strong><span>Add administrators who are permitted to sign in and approve programmes</span></button>
+  </section>
+  <section class="panel show" id="siteSettingsPanel" style="margin-top:22px">
+    <div class="panel-head"><div><h2>Platform settings</h2><p>Manage public portal access, membership counter and developer profile visibility.</p></div></div>
+    <div class="formgrid">
+      <label class="switchline"><input type="checkbox" id="settingExecutivePortal"> Executive entry portal enabled</label>
+      <label class="switchline"><input type="checkbox" id="settingExecutiveEvents"> Executive event submissions enabled</label>
+      <label class="switchline"><input type="checkbox" id="settingStudentRegistration"> Student registration enabled</label><label class="switchline"><input type="checkbox" id="settingMemberPosting"> Allow registered members to publish posts</label>
+      <label class="switchline"><input type="checkbox" id="settingDeveloperVisible"> Show developer profile photograph (primary admin only)</label>
+      <label class="switchline"><input type="checkbox" id="settingFounderVisible"> Show founder profile on About page</label>
+      <label>Membership display baseline<input type="number" id="membershipBaseline" min="0" step="1" value="100"></label>
+      <label>Membership live-count threshold<input type="number" id="membershipThreshold" min="1" step="1" value="100"></label>
+    </div>
+    <div class="actions"><button class="btn primary" id="saveSiteSettings" type="button">Save platform settings</button><span class="loading" id="settingsBusy">Saving…</span></div>
+    <div class="status" id="settingsStatus"></div>
+    <hr style="border:0;border-top:1px solid #e5eaf0;margin:24px 0">
+    <h3 style="color:#10243a">Birthday design template</h3><p class="hint">Upload the reusable background/design. The Birthday page can combine this template with a student portrait and download the result.</p><div class="formgrid"><label>Birthday template image<input type="file" id="birthdayTemplateFile" accept="image/*"></label><div class="actions" style="align-items:end"><button class="btn secondary" id="saveBirthdayTemplate" type="button">Save birthday template</button></div></div><p id="birthdayTemplateStatus" role="status"></p><hr style="border:0;border-top:1px solid #e5eaf0;margin:24px 0"><h3 style="color:#10243a">Global site logo</h3><p class="hint">Upload the official CASOR logo once. All public pages load this shared setting.</p><div class="formgrid"><label>Logo image<input type="file" id="siteLogoFile" accept="image/*"></label><div class="actions" style="align-items:end"><button class="btn secondary" id="saveSiteLogo" type="button">Update global logo</button></div></div><p id="logoStatus" role="status"></p>
+    <hr style="border:0;border-top:1px solid #e5eaf0;margin:24px 0">
+    <h3 style="color:#10243a">Developer profile editor</h3><p class="hint">Editing requires the developer-only access code. Administrators can control visibility above but cannot change profile content without this code.</p>
+    <form id="developerForm" class="formgrid">
+      <label>Developer access code<input id="developerCode" type="password" required autocomplete="off"><button type="button" class="password-toggle" data-password-target="developerCode">Show password</button></label>
+      <label>Developer name<input id="developerNameInput" required></label>
+      <label>Designation<input id="developerDesignationInput" required></label>
+      <label>Developer photo<input id="developerPhotoInput" type="file" accept="image/*"></label>
+      <label style="grid-column:1/-1">Short description<textarea id="developerDescriptionInput" required></textarea></label>
+      <div class="actions" style="grid-column:1/-1"><button class="btn secondary" type="submit">Save developer profile</button><span id="developerStatus" role="status"></span></div>
+    </form>
+    <hr style="border:0;border-top:1px solid #e5eaf0;margin:24px 0">
+    <h3 style="color:#10243a">Developer full-profile visibility</h3><p class="hint">The developer master account can toggle this directly. Any other account must provide the developer master authorization code. The primary administrator's separate permission only controls the profile photograph.</p>
+    <div class="formgrid"><label>Developer authorization code (not required when signed in as Developer)<input id="developerVisibilityCode" type="password" autocomplete="off"><button type="button" class="password-toggle" data-password-target="developerVisibilityCode">Show password</button></label><label class="switchline"><input type="checkbox" id="developerFullVisible" checked> Show complete developer profile on homepage</label><div class="actions"><button class="btn secondary" id="saveDeveloperFullVisibility" type="button">Save full-profile visibility</button><span id="developerVisibilityStatus" role="status"></span></div></div>
+  </section>
+  <section class="panel" id="editor">
+    <div class="panel-head">
+      <div><h2 id="formTitle">Ministries information</h2><p id="formSubtitle">Add a new record or select Edit from the table.</p></div>
+      <label class="switchline"><input type="checkbox" id="showData"> Show saved data</label>
+    </div>
+    <div id="leadershipTypeSwitch" style="display:none;gap:10px;flex-wrap:wrap;margin:0 0 18px"><strong style="align-self:center;color:#34465a">Choose profile type:</strong><button type="button" class="btn primary" id="studentLeadershipMode">Student Executive</button><button type="button" class="btn secondary" id="ministerialLeadershipMode">Ministerial Staff</button></div>
+    <form id="recordForm">
+      <input type="hidden" id="recordId">
+      <div id="dynamicFields" class="formgrid"></div>
+      <div class="actions"><button class="btn primary" id="submitBtn" type="submit">Save record</button><button class="btn secondary" id="resetBtn" type="button">Clear form</button><span class="loading" id="busy">Please wait…</span></div>
+    </form>
+    <div class="status" id="status"></div>
+    <section id="adminResetCodePanel" class="reset-code-panel" hidden aria-live="polite">
+      <div><strong>Officer password-reset code</strong><p id="adminResetCodeMeta">Copy this code and send it privately. It expires in 15 minutes.</p></div>
+      <code id="adminResetCodeText" class="reset-code-text" tabindex="0" role="textbox" aria-label="Selectable officer password reset code" style="user-select:all;-webkit-user-select:all;display:block;white-space:pre-wrap;overflow-wrap:anywhere"></code>
+      <div class="reset-code-actions"><button type="button" class="btn primary" id="copyAdminResetCode">Copy reset code</button><button type="button" class="btn secondary" id="closeAdminResetCode">Close</button><span id="adminResetCopyStatus" role="status"></span></div>
+    </section>
+    <div class="tablewrap" id="tableWrap">
+      <div class="tabletop"><h3 id="tableTitle">Saved records</h3><input class="search" id="tableSearch" placeholder="Search this catalog…"></div>
+      <div class="scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">No records loaded.</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>Master Catalog · Authorized content management</footer>
+<script>
+/*
+ * FORM CONFIGURATION:
+ * Add a field by adding one item to the relevant module's fields array.
+ * The backend automatically creates a new spreadsheet column for any new field key.
+ * Supported types: text, tel, email, url, date, number, textarea, file, suggest.
+ * Example: ['email','Email address','email',false]
+ */
+const MODULES = {
+  ministries:{title:'Ministries',sheet:'Ministries',fields:[
+    ['name','Individual name','text',true],['leadershipLevel','Leadership hierarchy (National, Zone, Sub-Zone, Chapter)','select',true],['zone','Zone','text',false],['subZone','Sub-zone','text',false],
+    ['chapter','Chapter','text',true],['contact','Contact / phone number','tel',false],
+    ['position','Position','suggest',true],['session','Session','text',true],
+    ['description','Description','textarea',true],['quote','Quote','textarea',false],['image','Profile image','file',false]
+  ]},
+  ministerialStaff:{title:'Ministerial Staff',sheet:'MinisterialStaff',fields:[['name','Full name','text',true],['leadershipLevel','Leadership hierarchy (National, Zone, Sub-Zone)','select',true],['zone','Zone','text',false],['subZone','Sub-Zone','text',false],['position','Position','suggest',true],['ministerialDesignation','Ministerial designation','text',true],['session','Session','text',true],['contact','Phone number','tel',false],['email','Email address','email',false],['image','Profile photo','file',false]]},
+  ministryDescriptions:{title:'Ministry Positions',sheet:'Ministry Positions',fields:[['position','Office / position','text',true],['description','Approved description','textarea',true]]},
+  programs:{title:'Programs / Events',sheet:'Programs',fields:[
+    ['title','Program / event title','text',true],
+    ['dateRange','Program dates','daterange',true],
+    ['description','Description','textarea',true],['host','Host','text',true]
+  ]},
+  books:{title:'Books',sheet:'Books',fields:[
+    ['title','Book title','text',true],['description','Description','textarea',true],['price','Price','text',false],
+    ['image','Book cover image','file',false],['link','Book link / URL','url',false]
+  ]},
+  about:{title:'About',sheet:'About',fields:[['content','About the organization','textarea',true]]},
+  founder:{title:'Founder Profile',sheet:'Founder',fields:[['name','Founder name','text',true],['dateOfBirth','Date of birth (optional)','date',false],['foundingYear','Year CASOR was founded (optional)','number',false],['designation','Designation','text',true],['quote','Founder quote','textarea',false],['bio','Founder biography / story','textarea',true],['image','Founder photograph','file',true]]},
+  posts:{title:'Community Posts',sheet:'Posts',fields:[['caption','Caption / description','textarea',true],['image','Choose image','file',false]]},
+  membership:{title:'Membership',sheet:'Membership',fields:[]},
+  students:{title:'Student Registrations',sheet:'StudentRegistrations',fields:[['fullname','Full name','text',true],['phone','Phone number','tel',true],['email','Email address','email',false],['institution','Institution / campus','text',true],['chapter','CASOR chapter','text',false],['department','Department','text',false],['dateOfBirth','Date of birth','date',true],['session','Session','text',true],['image','Profile photo','file',false]]},
+  audit:{title:'Audit Trail',sheet:'Audit',fields:[]},
+  admins:{title:'Designated Officers (Script Properties)',fields:[['name','Officer full name','text',true],['email','Officer email','email',true],['designation','Designation / office','text',true]]}
+};
+const API_URL='https://script.google.com/macros/s/AKfycbx2D283XPez04vyGjzXqMgcxRHy6McfP7JOe7x4Hus_40po1HHSxytcJxTg0cLF66rP/exec';
+let ADMIN_TOKEN=sessionStorage.getItem('casorAdminToken')||'';let ADMIN_USER=JSON.parse(sessionStorage.getItem('casorAdminUser')||'null');
+let currentModule='ministries', currentRows=[], currentHeaders=[], editingImageUrl='';
+let statusHideTimer=null, ministryPositionCatalogue=[];
+function setStatus(msg,type='ok',duration=10000){const e=$('status');clearTimeout(statusHideTimer);e.textContent=msg;e.className='status show '+(type==='err'?'err':'ok');statusHideTimer=setTimeout(()=>{e.className='status';e.textContent='';},duration);}
+function timedText(id,message,duration=10000){const el=$(id);if(!el)return;el.textContent=message;const key='casorTimer_'+id;clearTimeout(window[key]);window[key]=setTimeout(()=>{el.textContent='';},duration);}
+function clearStatus(){clearTimeout(statusHideTimer);const e=$('status');e.className='status';e.textContent='';}
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function activateModule(key){
+  currentModule=key;editingImageUrl='';$('siteSettingsPanel').classList.remove('show');
+  document.querySelectorAll('.module').forEach(b=>b.classList.toggle('active',b.dataset.module===key));
+  $('editor').classList.add('show');$('siteSettingsPanel').classList.remove('show');$('formTitle').textContent=MODULES[key].title+' information';
+  $('formSubtitle').textContent=key==='membership'?'Review submitted applications. Use Edit or Delete to manage a member.':'Add a new record or select Edit from the saved-data table.';
+  $('tableTitle').textContent=key==='membership'?'Membership applications':'Saved '+MODULES[key].title.toLowerCase();
+  const master=['primary','developer'].includes(String(ADMIN_USER?.role||''));const tableOnly=['membership','audit'];const alwaysTable=['membership','students','audit','founder'].concat(key==='admins'&&master?['admins']:[]);
+  $('showData').checked=alwaysTable.includes(key);$('showData').parentElement.style.display=alwaysTable.includes(key)?'none':'flex';
+  $('tableWrap').classList.toggle('show',alwaysTable.includes(key));$('tableSearch').value='';
+  $('recordForm').style.display=tableOnly.includes(key)?'none':'block';if(key==='admins'&&!master){$('tableWrap').classList.remove('show');$('showData').parentElement.style.display='none';$('formSubtitle').textContent='You may invite a designated officer. Viewing, editing or deleting other officers is restricted to the primary administrator and developer.';}
+  buildFields();resetForm(false);$('leadershipTypeSwitch').style.display=['ministries','ministerialStaff'].includes(key)?'flex':'none';$('studentLeadershipMode').className='btn '+(key==='ministries'?'primary':'secondary');$('ministerialLeadershipMode').className='btn '+(key==='ministerialStaff'?'primary':'secondary');clearStatus();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+  if(key==='about') loadAboutForEditor();if(key==='founder')loadFounderForEditor();
+  if(key==='ministries'||key==='ministerialStaff'){addSuggestionLists();loadMinistryPositionOptions();}
+  if(key==='books') addPriceSettingControl();
+  if(alwaysTable.includes(key)) loadRows();
+}
+async function addSuggestionLists(){const fields=['zone','subZone','chapter','session'];for(const n of fields){const el=$('f_'+n);if(!el)continue;const dl=document.createElement('datalist');dl.id='list_'+n;el.setAttribute('list',dl.id);el.parentNode.appendChild(dl);try{const r=await jsonp({action:'suggestions',field:n==='subZone'?'subZone':n});(r.values||[]).forEach(v=>{const o=document.createElement('option');o.value=v;dl.appendChild(o)});}catch(e){console.warn(e)}}const se=$('f_session');if(se&&!se.value){const y=new Date().getFullYear();se.value=(y-1)+'/'+y;}}
+function addPriceSettingControl(){const h=$('dynamicFields');const w=document.createElement('div');w.className='field full';w.innerHTML='<label><input type="checkbox" id="showBookPrices" style="width:auto"> Display book prices on public book pages</label><span class="hint">This setting is stored in the Settings tab and can be read by any external page.</span>';h.appendChild(w);jsonp({action:'setting',key:'showBookPrices'}).then(r=>{$('showBookPrices').checked=String(r.value)==='true'});$('showBookPrices').addEventListener('change',async e=>{try{const x=await apiPost({action:'setting',key:'showBookPrices',value:e.target.checked,token:ADMIN_TOKEN});setStatus(x.ok?'Price display setting saved.':x.message,x.ok?'ok':'err')}catch(err){setStatus(err.message,'err')}});}
+function buildFields(){
+  const holder=$('dynamicFields');holder.innerHTML='';if(currentModule==='ministries'||currentModule==='ministerialStaff'){let dl=$('ministryPositionOptions');if(!dl){dl=document.createElement('datalist');dl.id='ministryPositionOptions';document.body.appendChild(dl);}}
+  if(currentModule==='membership'||currentModule==='audit') return; // These modules are read-only record tables.
+  MODULES[currentModule].fields.forEach(([name,label,type,required])=>{
+    if(type==='daterange'){
+      const wrap=document.createElement('div');wrap.className='field full';
+      const heading=document.createElement('label');heading.textContent='Program dates';wrap.appendChild(heading);
+      const grid=document.createElement('div');grid.className='date-grid';
+      [['startDate','Starting date'],['endDate','Ending date']].forEach(([id,labelText])=>{
+        const box=document.createElement('div');box.className='field';
+        const lab=document.createElement('label');lab.htmlFor='f_'+id;lab.textContent=labelText+' *';
+        const input=document.createElement('input');input.type='date';input.id='f_'+id;input.name=id;input.required=true;
+        input.addEventListener('change',()=>{
+          if(id==='startDate') $('f_endDate').min=input.value;
+          updateDuration();
+        });
+        box.append(lab,input);grid.appendChild(box);
+      });
+      const durationWrap=document.createElement('div');durationWrap.className='field full';
+      const durationLabel=document.createElement('label');durationLabel.htmlFor='f_durationDays';durationLabel.textContent='Automatically calculated duration';
+      const durationInput=document.createElement('input');durationInput.type='text';durationInput.id='f_durationDays';durationInput.name='durationDays';durationInput.readOnly=true;durationInput.placeholder='Select both dates to calculate the number of days';
+      const duration=document.createElement('div');duration.className='duration';duration.id='durationText';duration.textContent='Duration will appear here after both dates are selected.';
+      durationWrap.append(durationLabel,durationInput,duration);wrap.append(grid,durationWrap);holder.appendChild(wrap);return;
+    }
+    const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');
+    const lab=document.createElement('label');lab.htmlFor='f_'+name;lab.textContent=label+(required?' *':'');wrap.appendChild(lab);
+    let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=name==='content'?12:5;}else if(type==='suggest'){input=document.createElement('input');input.type='text';input.setAttribute('list','ministryPositionOptions');}else if(type==='select'){input=document.createElement('select');const opts=name==='leadershipLevel'?(currentModule==='ministerialStaff'?['National','Zone','Sub-Zone']:['National','Zone','Sub-Zone','Chapter']):name==='ministerialStaff'?['No','Yes']:[];input.innerHTML='<option value=\"\">'+(name==='position'?'Loading approved positions…':'Select…')+'</option>'+opts.map(v=>'<option value=\"'+v+'\">'+v+'</option>').join('');}else{input=document.createElement('input');input.type=type==='file'?'file':type;}
+    input.id='f_'+name;input.name=name;if(required)input.required=true;
+    if(currentModule==='ministries'&&name==='ministerialDesignation') {wrap.id='ministerialDesignationField';wrap.hidden=true;}
+    if((currentModule==='ministries'||currentModule==='ministerialStaff')&&name==='position') input.addEventListener('input',()=>{filterPositionSuggestions(input.value);const match=ministryPositionCatalogue.find(x=>String(x.position||'').trim().toLowerCase()===input.value.trim().toLowerCase());const desc=$('f_description');if(currentModule==='ministries'&&match&&desc)desc.value=match.description||'';});
+    
+    if(type==='file'){input.accept='image/*';input.addEventListener('change',()=>previewImage(input,wrap));}
+    wrap.appendChild(input);
+    if(type==='file'){const hint=document.createElement('div');hint.className='hint';hint.textContent='Images are stored in the shared Google Drive folder. Maximum recommended size: 5 MB.';wrap.appendChild(hint);const img=document.createElement('img');img.className='preview';img.id='preview_'+name;wrap.appendChild(img);}
+    holder.appendChild(wrap);
+  });
+}
+
+function editDistance(a,b){a=String(a);b=String(b);const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+function filterPositionSuggestions(value){const dl=$('ministryPositionOptions');if(!dl)return;const q=String(value||'').trim().toLowerCase();let rows=ministryPositionCatalogue;if(q.length>=3){rows=rows.map(x=>({x,score:Math.min(x.position.toLowerCase().includes(q)?0:99,editDistance(q,x.position.toLowerCase().slice(0,Math.max(q.length,Math.min(q.length+2, x.position.length))))) })).filter(o=>o.score<=2||o.x.position.toLowerCase().includes(q)).sort((a,b)=>a.score-b.score).map(o=>o.x).slice(0,12);}dl.innerHTML=rows.map(x=>'<option value="'+esc(x.position)+'"></option>').join('');}
+async function loadMinistryPositionOptions(){
+  const input=$('f_position');if(!input||!['ministries','ministerialStaff'].includes(currentModule))return;
+  const dl=$('ministryPositionOptions');try{const r=await jsonp({action:'list',module:'ministryDescriptions'});if(!r||!r.ok)throw Error(r&&r.message||'Could not load Ministry Positions.');ministryPositionCatalogue=(r.rows||[]).filter(x=>String(x.position||'').trim());filterPositionSuggestions('');input.placeholder='Choose a suggested position or type a new one';
+  }catch(err){input.placeholder='Type a position (suggestions available when online)';setStatus('Position suggestions are offline; manual entry is still available.','err');}
+}
+
+function updateDuration(){
+  const startValue=$('f_startDate')?.value,endValue=$('f_endDate')?.value;
+  const durationInput=$('f_durationDays'),display=$('durationText'),endInput=$('f_endDate');
+  if(endInput&&startValue)endInput.min=startValue;
+  if(!startValue||!endValue){if(durationInput)durationInput.value='';if(display)display.textContent='Duration will appear here after both dates are selected.';return;}
+  // Parse date-only values as UTC to avoid daylight-saving/time-zone rounding errors.
+  const start=Date.parse(startValue+'T00:00:00Z'),end=Date.parse(endValue+'T00:00:00Z');
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<start){if(durationInput)durationInput.value='';if(display)display.textContent='Ending date cannot be earlier than starting date.';return;}
+  const days=Math.max(1,Math.round((end-start)/86400000));
+  if(durationInput)durationInput.value=days+' day'+(days===1?'':'s');
+  if(display)display.textContent='Total duration: '+days+' day'+(days===1?'':'s')+' based on the difference between the dates; same-day events count as 1 day.';
+}
+function previewImage(input,wrap){const file=input.files[0],img=wrap.querySelector('img');if(!file){img.style.display='none';return;}if(!file.type.startsWith('image/')){setStatus('Please select an image file.','err');input.value='';return;}if(file.size>5*1024*1024){setStatus('Image is larger than 5 MB. Please choose a smaller image.','err');input.value='';return;}img.src=URL.createObjectURL(file);img.style.display='block';}
+function resetForm(clear=true){$('recordForm').reset();$('recordId').value='';editingImageUrl='';$('submitBtn').textContent='Save record';$('formSubtitle').textContent='Add a new record or select Edit from the table.';document.querySelectorAll('.preview').forEach(i=>{i.style.display='none';i.removeAttribute('src');});if(clear)clearStatus();}
+async function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});}
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='casor_'+Math.random().toString(36).slice(2);const s=document.createElement('script');const t=setTimeout(()=>{cleanup();reject(new Error('API read timed out'));},20000);function cleanup(){clearTimeout(t);delete window[cb];s.remove();}window[cb]=v=>{cleanup();resolve(v)};s.src=API_URL+'?'+new URLSearchParams({...params,callback:cb});s.onerror=()=>{cleanup();reject(new Error('Could not connect to API'));};document.body.appendChild(s);});}
+async function apiPost(payload){const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return res.json();}
+async function gas(method,...args){if(!API_URL.startsWith('https://'))throw new Error('Set API_URL to your deployed Apps Script /exec URL.');if(!ADMIN_TOKEN)throw new Error('Please sign in with a designated administrator account.');if(method==='listRecords'){if(args[0]==='admins')return apiPost({action:'adminList',module:'admins',token:ADMIN_TOKEN});if(args[0]==='audit')return apiPost({action:'auditList',token:ADMIN_TOKEN});return apiPost({action:'list',module:args[0],token:ADMIN_TOKEN});}if(method==='saveRecord'){if(args[0]==='admins')return apiPost({action:'adminCreateOfficer',...args[1],token:ADMIN_TOKEN});return apiPost({action:'save',module:args[0],data:args[1],token:ADMIN_TOKEN});}if(method==='deleteRecord')return apiPost({action:'delete',module:args[0],id:args[1],token:ADMIN_TOKEN});if(method==='approveProgram')return apiPost({action:'approve',eventId:args[0],token:ADMIN_TOKEN});throw new Error('Unsupported API action');}
+
+async function submitRecord(ev){
+  ev.preventDefault();clearStatus();if(!$('recordForm').reportValidity())return;
+  if(currentModule==='programs'){
+    updateDuration();
+    if(!$('f_durationDays').value){setStatus('Please select a valid starting and ending date.','err');return;}
+  }
+  $('busy').classList.add('show');$('submitBtn').disabled=true;
+  try{
+    const data={};
+    if(currentModule==='membership'){
+      if(!$('recordId').value) throw new Error('Membership applications cannot be created here. Select an existing member and choose Edit.');
+      document.querySelectorAll('[data-member-field]').forEach(el=>{data[el.dataset.memberField]=el.value.trim();});
+    }else{
+      MODULES[currentModule].fields.forEach(([name,label,type])=>{
+        if(type!=='file'&&type!=='daterange'){const el=$('f_'+name);if(el)data[name]=el.value.trim();}
+      });
+    }
+    if(currentModule==='programs'){
+      data.startDate=$('f_startDate').value;
+      data.endDate=$('f_endDate').value;
+      data.durationDays=Math.max(1,Math.round((Date.parse(data.endDate+'T00:00:00Z')-Date.parse(data.startDate+'T00:00:00Z'))/86400000));
+    }
+    data.id=$('recordId').value;if(currentModule!=='membership')data.imageUrl=editingImageUrl;
+    const fileField=MODULES[currentModule].fields.find(f=>f[2]==='file');
+    if(fileField){const file=$('f_'+fileField[0]).files[0];if(file)data.imageFile={name:file.name,mimeType:file.type,base64:await fileToBase64(file)};}
+    const result=await gas('saveRecord',currentModule,data);if(!result?.ok)throw new Error(result?.message||'Record could not be saved.');
+    if(currentModule==='admins'&&result.inviteCode){$('adminResetCodePanel').hidden=false;$('adminResetCodePanel').querySelector('strong').textContent='Officer activation code';$('copyAdminResetCode').textContent='Copy activation code';$('adminResetCodeText').textContent=String(result.inviteCode);$('adminResetCodeMeta').textContent='Copy this one-time code and send it privately to the officer. It is displayed for five minutes.';$('adminResetCopyStatus').textContent='';clearTimeout(window.casorResetCodeTimer);window.casorResetCodeTimer=setTimeout(()=>$('adminResetCodePanel').hidden=true,5*60*1000);$('adminResetCodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});}setStatus(result.message||'Record saved successfully.','ok',(currentModule==='admins'&&result.inviteCode)?300000:10000);resetForm(false);
+    if(currentModule==='about')await loadAboutForEditor();if(currentModule==='founder')await loadFounderForEditor();
+    if(currentModule==='membership'){$('recordForm').style.display='none';await loadRows();}
+    else if($('showData').checked)await loadRows();
+  }catch(err){setStatus(err.message||'Unexpected error.','err');}
+  finally{$('busy').classList.remove('show');$('submitBtn').disabled=false;}
+}
+async function loadAboutForEditor(){
+  try{
+    const result=await gas('listRecords','about');if(!result.ok)throw new Error(result.message||'Could not load About content.');
+    const founderRows=result.rows||[];const row=[...founderRows].reverse().find(r=>String(r.name||'').trim()&&!/^founder\s+profile\s*[—-]/i.test(String(r.name||''))&&!/update this entry/i.test(String(r.name||'')))||founderRows[0];
+    if(row){
+      $('recordId').value=row.id||'';$('f_content').value=row.content||'';
+      $('submitBtn').textContent='Save About changes';
+      $('formSubtitle').textContent='Your existing About profile is loaded. Edit this text and save to replace it; a second About record will not be created.';
+    }else{
+      $('submitBtn').textContent='Save About profile';
+      $('formSubtitle').textContent='No About profile exists yet. Add the initial text; future saves will update this same record.';
+    }
+  }catch(err){setStatus(err.message||'Could not load About content.','err');}
+}
+
+async function loadFounderForEditor(){
+  try{const result=await gas('listRecords','founder');if(!result.ok)throw Error(result.message||'Could not load founder profile.');const founderRows=result.rows||[];const row=[...founderRows].reverse().find(r=>String(r.name||'').trim()&&!/^founder\s+profile\s*[—-]/i.test(String(r.name||''))&&!/update this entry/i.test(String(r.name||'')))||founderRows[0];
+    if(row){$('recordId').value=row.id||'';['name','dateOfBirth','foundingYear','designation','quote','bio'].forEach(k=>{const el=$('f_'+k);if(el)el.value=row[k]||'';});editingImageUrl=row.imageUrl||'';const founderImage=$('f_image');if(founderImage)founderImage.required=!row.imageUrl;$('submitBtn').textContent='Save founder changes';$('formSubtitle').textContent='One founder profile only. Edit this existing record; a second profile cannot be added.';}
+    else{$('recordId').value='';const founderImage=$('f_image');if(founderImage)founderImage.required=true;$('submitBtn').textContent='Create founder profile';$('formSubtitle').textContent='Create the first founder profile. Future changes will update this same record.';}
+  }catch(e){setStatus(e.message,'err');}
+}
+
+async function loadRows(){
+  $('tableBody').innerHTML='<tr><td class="empty">Loading records…</td></tr>';
+  try{const result=await gas('listRecords',currentModule);if(!result.ok)throw new Error(result.message);currentRows=result.rows||[];currentHeaders=result.headers||[];renderRows();}
+  catch(err){$('tableBody').innerHTML='<tr><td class="empty">'+esc(err.message)+'</td></tr>';}
+}
+function renderRows(){
+  const hidden=new Set(['imageFileId','ownerHash']);const cols=currentHeaders.filter(h=>!hidden.has(h));
+  $('tableHead').innerHTML='<tr>'+cols.map(h=>'<th>'+esc(h==='submittedAt'?'Submitted at':h==='updatedAt'?'Last updated':h==='source'?'Source':h)+'</th>').join('')+'<th>Actions</th></tr>'; 
+  const q=$('tableSearch').value.toLowerCase(),filtered=currentRows.filter(r=>Object.values(r).some(v=>String(v??'').toLowerCase().includes(q)));
+  if(!filtered.length){$('tableBody').innerHTML='<tr><td class="empty" colspan="'+(cols.length+1)+'">No records found.</td></tr>';return;}
+  $('tableBody').innerHTML=filtered.map(r=>'<tr>'+cols.map(k=>{
+    const val=r[k]??'';
+    if(k==='source'&&val){return '<td>'+ (val==='portal'?'External page':'Admin form') +'</td>'; }
+    if(k==='imageUrl'&&val){const fallback=r.imageFileId?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(r.imageFileId):'';return '<td><img src="'+esc(val)+'" alt="Uploaded image" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback!==\'1\'&&\''+esc(fallback)+'\'){this.dataset.fallback=\'1\';this.src=\''+esc(fallback)+'\';}else{this.style.display=\'none\';this.insertAdjacentText(\'afterend\',\'Image unavailable\');}"></td>';}
+    if((k==='link'||k.toLowerCase().endsWith('url'))&&val){return '<td><a href="'+esc(val)+'" target="_blank" rel="noopener">Open link</a></td>';}
+    const text=String(val);return '<td><div class="celltext" title="'+esc(text)+'">'+esc(text.length>220?text.slice(0,217)+'…':text)+'</div></td>';
+  }).join('')+'<td>'+(currentModule==='programs'?'<select class="mini-status" data-event-action="'+esc(r.id)+'"><option value="">Event action…</option><option value="cancel">Cancel</option><option value="hold">Put On Hold</option><option value="suspend">Suspend</option><option value="deny">Deny</option><option value="resume">Resume</option><option value="delete">Delete</option></select>'+(String(r.status||'Active')==='Active'?'<button class="btn secondary mini" data-approve="'+esc(r.id)+'">Approve</button>':'<span class="hint">Approval unavailable for this status</span>'):'')+(currentModule==='admins'?(r.role==='primary'?'Primary administrator':'<button class="btn secondary mini" data-admin-edit="'+esc(r.email)+'">Edit</button><button class="btn secondary mini" data-admin-reset="'+esc(r.email)+'">Generate reset code</button><button class="btn secondary mini" data-admin-status="'+esc(r.email)+'" data-active="'+String(r.active)+'">'+(r.active?'Disable':'Enable')+'</button><button class="btn danger mini" data-admin-delete="'+esc(r.email)+'">Delete</button>'):currentModule==='audit'?'Read only':'<button class="btn secondary mini" data-edit="'+esc(r.id)+'">Edit</button>'+(currentModule==='about'||currentModule==='founder'?'':'<button class="btn danger mini" data-delete="'+esc(r.id)+'">Delete</button>'))+'</td></tr>').join('');
+  $('tableBody').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Record your administrator approval for this programme?'))return;b.disabled=true;try{const result=await gas('approveProgram',b.dataset.approve);if(!result.ok)throw new Error(result.message||'Approval failed');setStatus(result.message||'Programme approval recorded.');b.textContent='Approved';b.disabled=true;}catch(err){setStatus(err.message||'Approval failed.','err');b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-event-action]').forEach(sel=>sel.addEventListener('change',async()=>{const action=sel.value,id=sel.dataset.eventAction;if(!action)return;sel.disabled=true;try{if(action==='delete'){if(!confirm('Delete this event permanently?')){sel.value='';sel.disabled=false;return;}const r=await gas('deleteRecord','programs',id);if(!r.ok)throw Error(r.message||'Delete failed');setStatus('Event deleted.');}else{const status=action==='cancel'?'Cancelled':action==='hold'?'On Hold':action==='suspend'?'Suspended':action==='deny'?'Denied':'Active';const r=await apiPost({action:'eventStatus',id,status,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Status update failed');setStatus((r.message||'Event status updated.')+(r.notificationWarning?' '+r.notificationWarning:''),r.notificationWarning?'err':'ok');}await loadRows();}catch(e){setStatus(e.message,'err');sel.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-admin-reset]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Generate a one-time password reset code for '+b.dataset.adminReset+'? The code will be displayed as selectable text for you to copy and send securely. It expires in 15 minutes.'))return;b.disabled=true;try{const r=await apiPost({action:'adminPasswordResetRequest',email:b.dataset.adminReset,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Reset code could not be generated');$('adminResetCodeText').textContent=String(r.resetCode||'');$('adminResetCodeMeta').textContent='For '+b.dataset.adminReset+'. Copy this code and send it privately. It expires in '+r.expiresInMinutes+' minutes.';$('adminResetCodePanel').hidden=false;$('adminResetCopyStatus').textContent='';clearTimeout(window.casorResetCodeTimer);window.casorResetCodeTimer=setTimeout(()=>$('adminResetCodePanel').hidden=true,5*60*1000);$('adminResetCodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});setStatus(r.message||'Reset code generated. Copy the code below.','ok',10000);}catch(e){setStatus(e.message,'err')}finally{b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-admin-status]').forEach(b=>b.addEventListener('click',async()=>{const active=b.dataset.active!=='true';if(!confirm((active?'Enable ':'Disable ')+b.dataset.adminStatus+'?'))return;b.disabled=true;try{const r=await apiPost({action:'adminSetStatus',email:b.dataset.adminStatus,active,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Status change failed');setStatus(r.message);await loadRows();}catch(e){setStatus(e.message,'err');b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-admin-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Permanently delete designated officer '+b.dataset.adminDelete+'?'))return;b.disabled=true;try{const r=await apiPost({action:'adminDeleteOfficer',email:b.dataset.adminDelete,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Delete failed');setStatus(r.message);await loadRows();}catch(e){setStatus(e.message,'err');b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-admin-edit]').forEach(b=>b.addEventListener('click',async()=>{const row=currentRows.find(x=>String(x.email).toLowerCase()===String(b.dataset.adminEdit).toLowerCase());if(!row)return;const name=prompt('Officer name:',row.name||'');if(name===null)return;const designation=prompt('Officer designation:',row.designation||'');if(designation===null)return;b.disabled=true;try{const r=await apiPost({action:'adminUpdateOfficer',email:row.email,name,designation,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Update failed');setStatus(r.message);await loadRows();}catch(e){setStatus(e.message,'err');b.disabled=false;}}));
+  $('tableBody').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editRecord(b.dataset.edit)));
+  $('tableBody').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteRecord(b.dataset.delete)));
+}
+function editRecord(id){
+  const row=currentRows.find(r=>String(r.id)===String(id));if(!row)return;resetForm(false);$('recordId').value=row.id;editingImageUrl=row.imageUrl||'';
+  if(currentModule==='membership'){
+    const holder=$('dynamicFields');holder.innerHTML='';if(currentModule==='ministries'||currentModule==='ministerialStaff'){let dl=$('ministryPositionOptions');if(!dl){dl=document.createElement('datalist');dl.id='ministryPositionOptions';document.body.appendChild(dl);}}
+    const excluded=new Set(['id','submittedAt','updatedAt','source','ownerHash','imageFileId']);
+    currentHeaders.filter(h=>!excluded.has(h)).forEach(name=>{
+      const wrap=document.createElement('div');wrap.className='field'+(/description|address|growth|quote/i.test(name)?' full':'');
+      const label=document.createElement('label');label.textContent=name.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());wrap.appendChild(label);
+      let el;if(/imageUrl/i.test(name)){el=document.createElement('input');el.type='url';}
+      else if(/address|growth|description/i.test(name)){el=document.createElement('textarea');el.rows=4;}
+      else{el=document.createElement('input');el.type='text';}
+      el.dataset.memberField=name;el.value=row[name]??'';wrap.appendChild(el);holder.appendChild(wrap);
+    });
+    $('recordForm').style.display='block';$('submitBtn').textContent='Update membership record';
+    $('formTitle').textContent='Edit membership application';$('formSubtitle').textContent='Update the submitted member information, then save your changes.';
+    $('editor').scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
+  MODULES[currentModule].fields.forEach(([name,label,type])=>{if(type==='file'||type==='daterange')return;const el=$('f_'+name);if(el)el.value=row[name]??'';});
+  if(currentModule==='ministries'||currentModule==='ministerialStaff'){loadMinistryPositionOptions().then(()=>{const pos=$('f_position');if(pos&&row.position)pos.value=row.position;});}
+  if(currentModule==='programs'){$('f_startDate').value=row.startDate||'';$('f_endDate').value=row.endDate||'';updateDuration();}
+  if(editingImageUrl){const img=$('preview_image');if(img){img.src=editingImageUrl;img.style.display='block';}}
+  $('submitBtn').textContent=currentModule==='about'?'Save About changes':'Update record';$('formSubtitle').textContent=currentModule==='about'?'Edit the existing About profile. Saving replaces this same record.':'Editing an existing record. Leave the image field empty to keep its current image.';
+  clearStatus();$('editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function deleteRecord(id){
+  const row=currentRows.find(r=>String(r.id)===String(id)),label=row?.title||row?.name||'this record';
+  if(!confirm('Delete "'+label+'"? Its associated image will also be moved to Drive trash.'))return;
+  try{const result=await gas('deleteRecord',currentModule,id);if(!result.ok)throw new Error(result.message);setStatus('Record deleted.');await loadRows();}
+  catch(err){setStatus(err.message,'err');}
+}
+function applyForcedPasswordChange(){
+  const forced=!!ADMIN_USER?.mustChangePassword;
+  $('newPassword').minLength=String(ADMIN_USER?.role||'')==='developer'?16:12;
+  $('passwordPanel').style.display=forced?'block':'none';
+  $('changePasswordBtn').style.display=forced?'none':'inline-block';
+  document.querySelector('.cards').style.display=forced?'none':'';
+  $('editor').style.display=forced?'none':'';
+  $('siteSettingsPanel').style.display=forced?'none':'';
+  if(forced){$('passwordStatus').textContent='A temporary password was issued for this account. Set a new password now before accessing any admin feature.';$('passwordStatus').style.color='#9a3412';}
+}
+async function adminLogin(){const email=$('adminEmail').value.trim(),password=$('adminPassword').value;if(!email||!password)throw new Error('Enter your email and password.');const r=await apiPost({action:'login',email,password});if(!r.ok)throw new Error(r.message||'Sign in failed.');ADMIN_TOKEN=r.token;ADMIN_USER=r.user;sessionStorage.setItem('casorAdminToken',ADMIN_TOKEN);sessionStorage.setItem('casorAdminUser',JSON.stringify(ADMIN_USER));$('adminLoginPanel').style.display='none';$('adminWorkspace').style.display='block';$('signedInAs').textContent='Signed in as '+ADMIN_USER.name+' · '+ADMIN_USER.designation;$('developerCode').required=String(ADMIN_USER.role||'')!=='developer';$('developerVisibilityCode').required=String(ADMIN_USER.role||'')!=='developer';applyForcedPasswordChange();loadSiteSettings();}
+$('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('adminLoginForm').querySelector('button[type=submit]');if(b.disabled)return;b.disabled=true;const old=b.textContent;b.textContent='Signing in…';clearTimeout(window.casorTimer_loginStatus);$('loginStatus').style.color='#b42318';$('loginStatus').textContent='Signing in…';try{await adminLogin();}catch(err){timedText('loginStatus',err.message,10000);}finally{b.disabled=false;b.textContent=old;}});
+$('activateAdminBtn').addEventListener('click',async()=>{const b=$('activateAdminBtn');if(b.disabled)return;const email=$('adminEmail').value.trim(),password=$('adminPassword').value,name=$('activationName').value.trim(),inviteCode=$('inviteCode').value.trim();if(!email||password.length<12||!inviteCode){$('loginStatus').style.color='#b42318';timedText('loginStatus','Enter your designated email and a password of at least 12 characters.',10000);return;}b.disabled=true;b.textContent='Activating…';try{const r=await apiPost({action:'adminActivate',email,password,name,inviteCode});if(!r.ok)throw new Error(r.message);$('loginStatus').style.color='#16794b';timedText('loginStatus',r.message,10000);}catch(err){$('loginStatus').style.color='#b42318';timedText('loginStatus',err.message,10000);}finally{b.disabled=false;b.textContent='Activate designated account';}});
+$('adminEmail').addEventListener('input',()=>{$('activationNameWrap').style.display='block';$('inviteCodeWrap').style.display='block';});
+if(ADMIN_TOKEN&&ADMIN_USER){$('adminLoginPanel').style.display='none';$('adminWorkspace').style.display='block';$('signedInAs').textContent='Signed in as '+ADMIN_USER.name+' · '+ADMIN_USER.designation;$('developerCode').required=String(ADMIN_USER.role||'')!=='developer';$('developerVisibilityCode').required=String(ADMIN_USER.role||'')!=='developer';applyForcedPasswordChange();loadSiteSettings();}
+$('changePasswordBtn').addEventListener('click',()=>{$('passwordPanel').style.display=$('passwordPanel').style.display==='none'?'block':'none';});
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('passwordForm').querySelector('button[type=submit]');if(b.disabled)return;b.disabled=true;b.textContent='Updating…';try{const r=await apiPost({action:'adminChangePassword',currentPassword:$('currentPassword').value,newPassword:$('newPassword').value,token:ADMIN_TOKEN});if(!r.ok)throw new Error(r.message);timedText('passwordStatus',r.message);$('passwordForm').reset();if(ADMIN_USER){ADMIN_USER.mustChangePassword=false;sessionStorage.setItem('casorAdminUser',JSON.stringify(ADMIN_USER));}applyForcedPasswordChange();}catch(err){timedText('passwordStatus',err.message);}finally{b.disabled=false;b.textContent='Update password';}});
+$('studentLeadershipMode').addEventListener('click',()=>activateModule('ministries'));$('ministerialLeadershipMode').addEventListener('click',()=>activateModule('ministerialStaff'));$('recordForm').addEventListener('submit',submitRecord);
+$('resetBtn').addEventListener('click',()=>{resetForm();if(currentModule==='membership')$('recordForm').style.display='none';});
+$('showData').addEventListener('change',async e=>{if(e.target.checked){$('tableWrap').classList.add('show');await loadRows();}else $('tableWrap').classList.remove('show');});
+$('tableSearch').addEventListener('input',renderRows);
+document.querySelectorAll('.module').forEach(b=>b.addEventListener('click',()=>activateModule(b.dataset.module)));
+
+async function loadSiteSettings(){try{const r=await jsonp({action:'publicSettings'});$('settingExecutivePortal').checked=!!r.executivePortalEnabled;$('settingExecutiveEvents').checked=!!r.executiveEventsEnabled;$('settingStudentRegistration').checked=!!r.studentRegistrationEnabled;$('settingMemberPosting').checked=!!r.memberPostingEnabled;$('settingDeveloperVisible').checked=!!r.developerPhotoVisible;$('settingDeveloperVisible').disabled=!(ADMIN_USER&&String(ADMIN_USER.role||'').trim().toLowerCase()==='primary');$('developerFullVisible').checked=!!r.developerProfileVisible;const devLoggedIn=String(ADMIN_USER?.role||'')==='developer';$('developerCode').required=!devLoggedIn;$('developerVisibilityCode').required=!devLoggedIn;const f=await jsonp({action:'founder'});if(!f||f.ok===false)throw Error(f&&f.message||'Could not load Founder visibility.');$('settingFounderVisible').checked=f.visible!==false && String(f.visible).toLowerCase()!=='false';const st=await Promise.all(['membershipCounterBaseline','membershipCounterThreshold'].map(key=>jsonp({action:'setting',key})));$('membershipBaseline').value=st[0].value||100;$('membershipThreshold').value=st[1].value||100;}catch(e){timedText('settingsStatus',e.message,10000);}}
+$('saveSiteSettings').addEventListener('click',async()=>{const btn=$('saveSiteSettings');btn.disabled=true;$('settingsBusy').classList.add('show');$('settingsStatus').textContent='';try{const pairs=[['executivePortalEnabled',$('settingExecutivePortal').checked],['executiveEventsEnabled',$('settingExecutiveEvents').checked],['studentRegistrationEnabled',$('settingStudentRegistration').checked],['memberPostingEnabled',$('settingMemberPosting').checked],['membershipCounterBaseline',$('membershipBaseline').value],['membershipCounterThreshold',$('membershipThreshold').value]];for(const [key,value] of pairs){const r=await apiPost({action:'setting',key,value,token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Could not save '+key);}if(String(ADMIN_USER?.role||'')==='primary'){const v=await apiPost({action:'developerProfileVisibility',visible:$('settingDeveloperVisible').checked,token:ADMIN_TOKEN});if(!v.ok)throw Error(v.message||'Could not save developer photo visibility');}const fv=await apiPost({action:'founderVisibility',visible:$('settingFounderVisible').checked,token:ADMIN_TOKEN});if(!fv.ok)throw Error(fv.message||'Could not save founder visibility');await loadSiteSettings();timedText('settingsStatus','Platform settings saved and reloaded from the CASOR backend.');}catch(e){timedText('settingsStatus',e.message);}finally{btn.disabled=false;$('settingsBusy').classList.remove('show');}});
+$('siteSettingsToggle').addEventListener('click',()=>{$('siteSettingsPanel').classList.toggle('show');$('editor').classList.remove('show');if($('siteSettingsPanel').classList.contains('show'))$('siteSettingsPanel').scrollIntoView({behavior:'smooth'});});
+$('saveBirthdayTemplate').addEventListener('click',async()=>{const file=$('birthdayTemplateFile').files[0];if(!file){timedText('birthdayTemplateStatus','Choose a birthday template image first.');return;}if(!file.type.startsWith('image/')||file.size>5*1024*1024){timedText('birthdayTemplateStatus','Choose an image no larger than 5 MB.');return;}const b=$('saveBirthdayTemplate');b.disabled=true;$('birthdayTemplateStatus').textContent='Uploading…';try{const r=await apiPost({action:'birthdayTemplateUpdate',imageFile:{name:file.name,mimeType:file.type,base64:await fileToBase64(file)},token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Template upload failed');timedText('birthdayTemplateStatus','Birthday template saved.');}catch(e){timedText('birthdayTemplateStatus',e.message);}finally{b.disabled=false;}});
+$('saveSiteLogo').addEventListener('click',async()=>{const file=$('siteLogoFile').files[0];if(!file){timedText('logoStatus','Choose the official logo image first.');return;}if(file.size>5*1024*1024||!file.type.startsWith('image/')){timedText('logoStatus','Choose an image no larger than 5 MB.');return;}const b=$('saveSiteLogo');b.disabled=true;$('logoStatus').textContent='Uploading logo…';try{const base64=await fileToBase64(file);const r=await apiPost({action:'logoUpdate',imageFile:{name:file.name,mimeType:file.type,base64},token:ADMIN_TOKEN});if(!r.ok)throw Error(r.message||'Logo update failed');timedText('logoStatus',r.message);}catch(e){timedText('logoStatus',e.message);}finally{b.disabled=false;}});
+$('developerForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('developerForm').querySelector('button[type=submit]');if(b.disabled)return;b.disabled=true;$('developerStatus').textContent='Saving…';try{const photo=$('developerPhotoInput').files[0];if(photo&&(photo.size>5*1024*1024||!photo.type.startsWith('image/')))throw Error('Choose an image no larger than 5 MB.');const imageFile=photo?{name:photo.name,mimeType:photo.type,base64:await fileToBase64(photo)}:null;const code=$('developerCode').value;const r=await apiPost({action:'developerProfileSave',code,token:ADMIN_TOKEN,name:$('developerNameInput').value,designation:$('developerDesignationInput').value,description:$('developerDescriptionInput').value,imageFile});if(!r.ok)throw Error(r.message||'Profile update failed');const v=await apiPost({action:'developerFullVisibility',code,token:ADMIN_TOKEN,visible:$('developerFullVisible').checked});if(!v.ok)throw Error(v.message||'Could not update developer profile visibility');timedText('developerStatus',r.message+' Visibility updated.');$('developerCode').value='';}catch(err){timedText('developerStatus',err.message);}finally{b.disabled=false;}});
+$('saveDeveloperFullVisibility').addEventListener('click',async()=>{const b=$('saveDeveloperFullVisibility');b.disabled=true;try{const code=$('developerVisibilityCode').value;const r=await apiPost({action:'developerFullVisibility',code,token:ADMIN_TOKEN,visible:$('developerFullVisible').checked});if(!r.ok)throw Error(r.message||'Could not update developer visibility');timedText('developerVisibilityStatus',r.message||'Developer visibility updated.');$('developerVisibilityCode').value='';}catch(e){timedText('developerVisibilityStatus',e.message);}finally{b.disabled=false;}});
+$('forgotPasswordBtn').addEventListener('click',()=>{$('resetPanel').style.display=$('resetPanel').style.display==='none'?'grid':'none';});
+$('requestResetBtn').addEventListener('click',()=>{$('resetStatus').textContent='Only the primary administrator or developer can request an officer reset code.';});
+$('completeResetBtn').addEventListener('click',async()=>{const email=$('adminEmail').value.trim(),code=$('resetCode').value.trim(),newPassword=$('resetNewPassword').value;if(!email||!code||newPassword.length<12){timedText('resetStatus','Enter your email, verification code and a password of at least 12 characters.');return;}const b=$('completeResetBtn');b.disabled=true;try{const r=await apiPost({action:'adminPasswordResetComplete',email,code,newPassword});if(!r.ok)throw Error(r.message||'Password reset failed');timedText('resetStatus',r.message);}catch(e){timedText('resetStatus',e.message);}finally{b.disabled=false;}});
+
+$('copyAdminResetCode').addEventListener('click',async()=>{const code=$('adminResetCodeText').textContent;if(!code)return;try{await navigator.clipboard.writeText(code);$('adminResetCopyStatus').textContent='Copied. Send it privately to the officer.';}catch(_){const range=document.createRange();range.selectNodeContents($('adminResetCodeText'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('adminResetCopyStatus').textContent='Code selected. Press Ctrl+C (or Cmd+C) to copy.';}});
+$('closeAdminResetCode').addEventListener('click',()=>{$('adminResetCodePanel').hidden=true;$('adminResetCodeText').textContent='';$('adminResetCopyStatus').textContent='';});
+activateModule('ministries');
+loadSiteSettings();
+</script>
+<script src="../js/app.js"></script>
+<script>
+// Reliable Show/Hide password control for every password field on this page.
+document.addEventListener('click', function (event) {
+  const button = event.target.closest('[data-password-target]');
+  if (!button) return;
+  event.preventDefault();
+  const input = document.getElementById(button.getAttribute('data-password-target'));
+  if (!input) return;
+  const reveal = input.type === 'password';
+  input.type = reveal ? 'text' : 'password';
+  button.textContent = reveal ? 'Hide password' : 'Show password';
+  button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+  button.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+  input.focus({ preventScroll: true });
+});
+</script></body>
+</html>

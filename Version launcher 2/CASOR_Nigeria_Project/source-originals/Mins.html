@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASOR Ministries & Leadership</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Small page-specific styles for the session selector, images and quotes.
+         The main page/card layout is controlled by css/style.css. -->
+    <style>
+        .session-bar {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .session-bar select,
+        .session-bar input {
+            padding: 10px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+        }
+
+        /* Match the dark navy site theme and center the complete leader card. */
+        .leader-card {
+            text-align: center;
+        }
+
+        .leader-card .avatar {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 28px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leader-card .avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .leader-card h2,
+        .leader-card h3,
+        .leader-card p {
+            text-align: center;
+        }
+
+        .quote-btn {
+            border: 0;
+            border-radius: 7px;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .quote-text {
+            display: none;
+            margin: 14px auto 0;
+            padding: 16px 18px;
+            max-width: 100%;
+            box-sizing: border-box;
+            color: #f8fafc;
+            background: #0f172a;
+            border: 1px solid rgba(212, 175, 55,  0.35);
+            border-left: 4px solid #d4af37;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .quote-text.open {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+        }
+    </style>
+<style>
+/* Consistent executive portrait layout: fixed frame, centered crop, no stretching. */
+.leadership-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:stretch}
+.leader-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:22px 18px;border-radius:18px;background:#fff;border:1px solid #e3e9f0;box-shadow:0 8px 24px #10243a0b;gap:7px}
+.leader-card .avatar{width:150px;height:150px;flex:0 0 150px;margin:0 auto 18px;border-radius:50%;overflow:hidden;background:#243449;display:flex;align-items:center;justify-content:center}
+.leader-card .avatar img,.leader-card img.profile-image{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.leader-card h2,.leader-card h3,.leader-card p{text-align:center;overflow-wrap:anywhere}.leader-card h2,.leader-card h3{color:#10243a;margin:4px 0;font-weight:800}.leader-card p{color:#687789;margin:0;line-height:1.5}
+@media(max-width:520px){.leadership-grid{grid-template-columns:1fr}.leader-card .avatar{width:132px;height:132px;flex-basis:132px}}
+</style>
+</head>
+
+<body>
+<header><nav class="navbar"><div class="logo-box"><a href="index.html"><img src="images/casor-logo.jpg" alt="CASOR Logo"></a><div><h1>CASOR NIGERIA</h1><p>Christ Ambassadors Students Outreach</p></div></div><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="Mins.html">Leadership</a></li><li><a href="books-dynamic.html">Books</a></li><li><a href="membership.html">Membership</a></li><li><a href="account.html">Member Account</a></li></ul></nav></header>
+
+
+    <!-- Same page-heading arrangement as ministries.html -->
+    <section class="page-header">
+        <h1>Ministries & Units</h1>
+    </section>
+
+    <header class="page-header">
+        <h1>CASOR Nigeria Leadership Structure</h1>
+        <p>
+            Meet the leadership team and executive council of Christ Ambassadors Students Outreach.
+        </p>
+    </header>
+
+    <div class="session-bar">
+        <label for="sessionSelect">Leadership session</label>
+        <input id="sessionSelect" list="sessionOptions" placeholder="Select or enter session">
+        <datalist id="sessionOptions"></datalist>
+        <button id="reload" type="button">Load session</button>
+    </div>
+
+    <!-- Same grid-section and leader-card structure as ministries.html -->
+    <section id="leaders" class="grid-section leadership-grid">
+        <p class="empty-state">Loading leadership data…</p>
+    </section>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxdS46Azk9uvvue8WbM2yLMQJfCinlVe9_peWAONduJmovoabGe4BN7f3IP2Lpv26PP/exec';
+
+        function jsonp(p) {
+            return new Promise((resolve, reject) => {
+                const cb = 'cb' + Math.random().toString(36).slice(2);
+                const s = document.createElement('script');
+
+                window[cb] = v => {
+                    delete window[cb];
+                    s.remove();
+                    resolve(v);
+                };
+
+                s.onerror = () => reject(Error('API unavailable'));
+                s.src = API_URL + '?' + new URLSearchParams({ ...p, callback: cb });
+                document.body.appendChild(s);
+            });
+        }
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+
+        async function load() {
+            const session = document.getElementById('sessionSelect').value || String(new Date().getFullYear());
+            const r = await jsonp({ action: 'list', module: 'ministries' });
+
+            if (!r.ok) throw Error(r.message);
+
+            const rows = (r.rows || []).filter(x => String(x.session || '') === session);
+            const sessions = [...new Set((r.rows || []).map(x => x.session).filter(Boolean))];
+
+            document.getElementById('sessionOptions').innerHTML =
+                sessions.map(x => '<option value="' + esc(x) + '">').join('');
+
+            document.getElementById('leaders').innerHTML = rows.length
+                ? rows.map((x, i) =>
+                    '<article class="leader-card">' +
+
+                        '<div class="avatar">' +
+                            (x.imageUrl
+                                ? '<img src="' + esc(x.imageUrl) + '" alt="' + esc(x.name) + '">'
+                                : '') +
+                        '</div>' +
+
+                        '<h2>' + esc(x.position || '') + '</h2>' +
+                        '<h3>' + esc(x.name || '') + '</h3><br>' +
+                        '<p>' + esc(x.description || '') + '</p>' +
+
+                        (x.quote
+                            ? '<button class="quote-btn" type="button" data-quote="q' + i + '">View quote</button>' +
+                              '<blockquote class="quote-text" id="q' + i + '">“' + esc(x.quote) + '”</blockquote>'
+                            : '') +
+
+                    '</article>'
+                ).join('')
+                : '<p class="empty-state">No ministry records found for ' + esc(session) + '.</p>';
+
+            document.querySelectorAll('[data-quote]').forEach(b =>
+                b.onclick = () => document.getElementById(b.dataset.quote).classList.toggle('open')
+            );
+        }
+
+        const sessionInput = document.getElementById('sessionSelect');
+        const reloadButton = document.getElementById('reload');
+
+        // Automatically select the current leadership session: previous year/current year.
+        const currentYear = new Date().getFullYear();
+        sessionInput.value = (currentYear - 1) + '/' + currentYear;
+
+        const loadSelectedSession = () =>
+            load().catch(e => {
+                document.getElementById('leaders').textContent = e.message;
+            });
+
+        // Keep the button, but also reload automatically when a session is selected/changed.
+        reloadButton.onclick = loadSelectedSession;
+        sessionInput.addEventListener('change', loadSelectedSession);
+
+        // Pressing Enter in the session field loads the selected session immediately.
+        sessionInput.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                loadSelectedSession();
+            }
+        });
+
+        // Load the default previous-year/current-year session on initial page opening.
+        loadSelectedSession();
+    </script>
+
+<script src="js/app.js"></script>
+</body>
+</html>

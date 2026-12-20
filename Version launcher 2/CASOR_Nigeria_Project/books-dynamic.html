@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASOR Books</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Book-cover treatment, with the shared site card and grid classes. */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+        .book-card {
+            text-align: center;
+            overflow: hidden;
+        }
+        .book-cover {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin: 0 auto 16px;
+        }
+        .book-card h2,
+        .book-card h3,
+        .book-card p {
+            text-align: center;
+        }
+        .book-price {
+            color: #d4af37;
+            font-weight: 700;
+        }
+        .book-empty {
+            text-align: center;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+<header><nav class="navbar"><div class="logo-box"><a href="index.html"><img src="images/casor-logo.jpg" data-default-logo="images/casor-logo.jpg" alt="CASOR Logo"></a><div><h1>CASOR NIGERIA</h1><p>Christ Ambassadors Students Outreach</p></div></div><ul>
+  
+  <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li>
+
+</ul></nav></header>
+
+
+    <section class="page-header">
+        <h1>Books</h1>
+    </section>
+
+    <section id="books" class="grid-section books-grid">
+        <p class="book-empty">Loading books…</p>
+    </section>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbx2D283XPez04vyGjzXqMgcxRHy6McfP7JOe7x4Hus_40po1HHSxytcJxTg0cLF66rP/exec';
+
+        function jp(p) {
+            return new Promise((ok, no) => {
+                let c = 'j' + Math.random().toString(36).slice(2);
+                let s = document.createElement('script');
+
+                window[c] = v => {
+                    delete window[c];
+                    s.remove();
+                    ok(v);
+                };
+
+                s.onerror = () => {
+                    delete window[c];
+                    s.remove();
+                    no(Error('API unavailable'));
+                };
+
+                s.src = API_URL + '?' + new URLSearchParams({ ...p, callback: c });
+                document.body.append(s);
+            });
+        }
+
+        const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+
+        async function loadBooks() {
+            const [b, p] = await Promise.all([
+                jp({ action: 'list', module: 'books' }),
+                jp({ action: 'setting', key: 'showBookPrices' })
+            ]);
+
+            if (b.ok === false) throw Error(b.message || 'Unable to load books.');
+
+            document.getElementById('books').innerHTML = (b.rows || []).map(x =>
+                '<article class="leader-card book-card">' +
+                    (x.imageUrl
+                        ? '<img class="book-cover" src="' + e(x.imageUrl) + '" alt="' + e(x.title || 'Book cover') + '" loading="lazy">'
+                        : '') +
+                    '<h2>' + e(x.title) + '</h2>' +
+                    '<p>' + e(x.description) + '</p>' +
+                    (String(p.value) === 'true' && x.price
+                        ? '<p class="book-price">' + e(x.price) + '</p>'
+                        : '') +
+                    (x.link
+                        ? '<p><a href="' + e(x.link) + '" target="_blank" rel="noopener noreferrer">Read more</a></p>'
+                        : '') +
+                '</article>'
+            ).join('') || '<p class="book-empty">No books available.</p>';
+        }
+
+        loadBooks().catch(error => {
+            document.getElementById('books').textContent = error.message;
+        });
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

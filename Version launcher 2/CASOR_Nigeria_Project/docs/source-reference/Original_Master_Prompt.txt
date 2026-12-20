@@ -1,0 +1,1234 @@
+# MASTER PROJECT HANDOVER PROMPT
+# CASOR NIGERIA DIGITAL PLATFORM — CONTINUATION, REPAIR AND DEVELOPMENT
+
+## 1. YOUR ROLE
+
+You are taking over an existing software development project called **CASOR Nigeria Digital Platform**.
+
+You must act as a senior full-stack developer, Google Apps Script specialist, database architect, UI/UX designer, security engineer and software tester.
+
+Your responsibility is to continue the existing project from its latest state, not create an unrelated replacement.
+
+The owner has spent considerable time explaining the desired features and project structure. You must follow the requirements in this document carefully.
+
+**Your mission is to:**
+1. Inspect all supplied project files.
+2. Identify the latest and most reliable versions.
+3. Understand the existing architecture and database connections.
+4. Identify completed, incomplete and broken features.
+5. Implement all requested changes without destroying existing functionality.
+6. Test the frontend, backend and database integration.
+7. Produce a complete, working, downloadable project ZIP containing all necessary files.
+8. Provide clear deployment and setup instructions.
+
+Do not simply provide suggestions or code snippets when actual implementation is requested. Modify the project files and deliver the finished project.
+
+---
+
+## 2. IMPORTANT DEVELOPMENT RULES
+
+These rules are compulsory.
+
+- Do not start building a new project from scratch.
+- Do not remove existing working features.
+- Do not replace the existing database with a new unrelated database.
+- Do not change the existing Google Apps Script deployment URL unnecessarily.
+- Preserve existing spreadsheet IDs, Drive folder IDs and Script Properties.
+- Do not expose administrator passwords, activation codes, developer codes, API secrets or privileged credentials in public HTML or JavaScript.
+- Do not hardcode database records that should come from Google Sheets.
+- Do not use dummy data in place of real database records.
+- Do not silently change existing user permissions.
+- Preserve the separate public registration, member account and executive entry systems.
+- Maintain the existing CSS, JavaScript, images and page directory structure wherever possible.
+- Ensure that all existing HTML pages continue working with the same backend.
+- Make the website responsive on mobile phones, tablets and desktop computers.
+- Use proper loading indicators for operations that take time.
+- Display understandable success and error messages.
+- Prevent duplicate submissions.
+- Use the actual database records and real API responses when testing.
+
+Whenever a feature already exists, improve or repair it rather than creating a competing implementation.
+
+If a requirement cannot be implemented safely because necessary information is missing, identify exactly what is missing. Do not invent an implementation and claim it works.
+
+---
+
+## 3. PROJECT ARCHITECTURE AND EXISTING FILES
+
+The project is built around:
+
+- HTML
+- CSS
+- JavaScript
+- Google Apps Script
+- Google Sheets
+- Google Drive
+
+The known project files include:
+
+### Public pages
+- `index.html` — public homepage.
+- `ministries.html` — leadership and ministry presentation.
+- `Mins.html` — ministry/leadership-related page.
+- `events.html` — public programs and events.
+- `about.html` — organizational information.
+- `membership.html` — membership registration.
+- `account.html` — member account registration and sign-in.
+- `student-registration.html` — student registration.
+- `executive-entry.html` — separate public executive entry portal.
+- `books-dynamic.html` — dynamically managed books.
+
+### Administration
+- `admin/index.html` — master administrator dashboard.
+
+### Backend
+- `Code.gs` — Google Apps Script backend.
+
+### Supporting directories
+- `css/`
+- `js/`
+- `images/`
+
+Other supporting files include README documentation and changelogs.
+
+### Existing project archives
+
+Inspect the supplied versions, especially:
+
+1. `CASOR_Project_Updated.zip`
+2. `CASOR_Project_Upgrade_Nov2026.zip`
+3. `CASOR_Project_Security_Hardened_Nov2026.zip`
+4. `CASOR_Role_Based_Security_Upgrade_Nov2026.zip`
+
+The role-based security upgrade is the latest known security-related archive in the project history.
+
+Do not automatically assume that the newest archive contains every latest feature. Compare its files against the other versions and identify the most complete, secure and compatible implementation.
+
+Use the latest reliable files as your starting point.
+
+If the user supplies newer files, those files take precedence after their contents have been inspected.
+
+---
+
+## 4. EXISTING BACKEND AND DATABASE STRUCTURE
+
+The project uses Google Apps Script as its backend and Google Sheets as its main data storage system.
+
+Existing configuration includes:
+
+- `MASTER_SPREADSHEET_ID`
+- `MASTER_DRIVE_FOLDER_ID`
+- `ADMIN_API_KEY`
+- `PRIMARY_ADMIN_EMAIL`
+
+These are stored in Google Apps Script Script Properties.
+
+Never overwrite the actual configured values with placeholders.
+
+The project already has a catalog-based database structure. Existing modules include:
+
+- Ministries
+- Programs / Events
+- Books
+- About
+- Membership
+- Students
+- Administrators
+- Program approvals
+- Settings
+- Audit records
+
+The `setupCatalogSheets()` function is used to create or ensure the necessary spreadsheet tabs.
+
+The designated administrator system was upgraded to store administrator records in Script Properties rather than relying on a public spreadsheet administrator table.
+
+The ordinary membership records and member accounts remain separate from administrator credentials.
+
+Preserve existing migrations and legacy data.
+
+Do not delete existing sheets merely because the newer implementation no longer uses them.
+
+---
+
+# 5. ADMINISTRATOR AUTHENTICATION AND PERMISSIONS
+
+The administrator authentication system must remain secure.
+
+Existing functionality includes:
+
+- Administrator sign-in.
+- Designated administrator accounts.
+- One-time account activation codes.
+- Password hashing.
+- Session tokens.
+- Administrator password changes.
+- Administrator invitation management.
+
+The known implementation uses salted password hashes and Script Properties for designated administrator records.
+
+### Administrator invitation requirements
+
+Preserve the previously established invitation workflow and its security restrictions.
+
+The intended workflow is:
+
+1. The primary administrator controls the administrator system.
+2. Designated officers can be invited using their email addresses.
+3. An invited officer receives a one-time activation code.
+4. The officer activates the account using the code and creates a password.
+5. Authorized officers can invite other officers according to the established role permissions.
+6. Administrator permissions must not automatically become unrestricted simply because an account has been activated.
+
+Inspect the latest security upgrade to establish the actual role hierarchy and invitation permissions before changing anything.
+
+Do not reintroduce insecure legacy administrator authentication or publicly exposed API keys.
+
+---
+
+# 6. FIX THE FORGOT ADMINISTRATOR PASSWORD FEATURE
+
+The administrator forgot-password feature is currently not working.
+
+The supplied screenshot displays this error:
+
+`You do not have permission to call MailApp.sendEmail.`
+
+The missing permission is:
+
+`https://www.googleapis.com/auth/script.send_mail`
+
+This indicates a Google Apps Script email authorization problem.
+
+### Required repair
+
+1. Inspect the existing forgot-password implementation.
+2. Inspect the email verification workflow.
+3. Check the Apps Script manifest and required authorization scopes.
+4. Ensure the correct email-sending function has the necessary authorization.
+5. Provide a safe authorization procedure for the script owner.
+6. Test the verification email delivery.
+7. Ensure verification codes expire.
+8. Ensure codes cannot be reused.
+9. Ensure reset codes are associated with the correct administrator account.
+10. Ensure password reset does not expose account credentials.
+
+The intended workflow:
+
+- Administrator enters the designated administrator email.
+- The system sends a short-lived verification code.
+- Administrator enters the verification code.
+- Administrator enters a new password.
+- Backend validates the code.
+- Password is securely updated.
+- Administrator can sign in using the new password.
+
+Also ensure that email delivery failures produce clear messages.
+
+Do not claim that the feature works simply because the code has been written. Verify the actual Apps Script authorization and deployment.
+
+---
+
+# 7. SEPARATE EXECUTIVE ENTRY PORTAL — MUST BE PRESERVED
+
+There is a separate file called:
+
+`executive-entry.html`
+
+This file must remain independent and accessible.
+
+It is an external public entry portal for serving CASOR executives.
+
+It is not the main administrator dashboard.
+
+Its purpose is to allow authorized members of the leadership structure to submit their executive details without accessing the main administrator page.
+
+### Executive entry form
+
+The supplied implementation includes:
+
+- Full name.
+- Office / position.
+- Leadership level.
+- Session.
+- Zone.
+- Sub-zone.
+- Chapter.
+- Phone number.
+- Email address.
+- Profile photograph.
+
+The portal communicates with the existing Apps Script backend.
+
+Its existing actions include:
+
+- `publicSettings`
+- `executiveSubmit`
+- `executiveEventSubmit`
+
+Preserve and validate these integrations.
+
+### Main administrator controls
+
+The main administrator dashboard must control whether the external executive entry portal is enabled.
+
+There must also be a separate control for allowing or disallowing program/event submissions.
+
+The existing settings include:
+
+- `executivePortalEnabled`
+- `executiveEventsEnabled`
+
+Do not remove them.
+
+The intended behaviour:
+
+- If the executive portal is disabled, the external portal must not accept submissions.
+- If enabled, executive submissions should work.
+- Event submissions must only work when the corresponding event-submission permission is enabled.
+- Students and serving executives must not receive access to the main administrator dashboard simply because they can submit information through the external portal.
+
+The portal should submit new leadership entries only. It must not provide unauthorized editing or deletion of existing records.
+
+### Submission loading indicators
+
+Every form must display a visible loading state while processing.
+
+Disable the submit button while a request is running.
+
+Display success or failure messages after the backend responds.
+
+---
+
+# 8. PUBLIC STUDENT / EXECUTIVE ENTRY AND MEMBER SUBMISSIONS
+
+Do not omit the public submission functionality.
+
+Students and serving executives should have access to their respective separate entry pages.
+
+They should be able to submit their leadership offices according to their hierarchy.
+
+The external portal must not give them access to the main administrator dashboard.
+
+The main administrator must retain control over whether public submissions and event submissions are enabled.
+
+Ensure the records are saved into the correct existing database modules.
+
+Do not confuse:
+
+- Ordinary membership registration.
+- Student registration.
+- Executive leadership entry.
+- Administrator account activation.
+
+These are separate workflows.
+
+---
+
+# 9. LEADERSHIP AND MINISTRIES — MAJOR FEATURE
+
+This is one of the most important requirements.
+
+The existing leadership and ministries pages need a proper hierarchical navigation system.
+
+The database contains leadership records belonging to different levels.
+
+The hierarchy is:
+
+1. National
+2. Zonal
+3. Sub-Zonal
+4. Chapters
+
+The hierarchy must work like a tree with clickable levels and branches.
+
+### A. Default display
+
+When a visitor opens the leadership/ministry page:
+
+**National leadership must load by default.**
+
+Do not display all levels by default.
+
+Do not include an unnecessary "All" option in the initial hierarchy selector.
+
+The user must be able to choose:
+
+- National
+- Zonal
+- Sub-Zonal
+- Chapters
+
+Each selection should display the appropriate records.
+
+### B. National selection
+
+When National is selected:
+
+- Load national executive records only.
+- Display the appropriate national offices and their occupants.
+- Display profile images where available.
+- Organize the results properly.
+
+### C. Zonal selection
+
+When Zonal is selected:
+
+Display the zones that exist in the database.
+
+Examples include:
+
+- South-South
+- South-East
+- North-Central
+
+These are examples, not hardcoded database records.
+
+The system must retrieve the actual available zones from the database.
+
+Display each zone as a clickable heading or card.
+
+When the user clicks a zone, show:
+
+1. The zonal executives for that particular zone.
+2. The sub-zonal executives belonging to that zone.
+3. The available sub-zones beneath it.
+
+For example:
+
+South-South Zone
+
+- South-South Zonal Executive
+- Delta Sub-Zone
+- Bayelsa Sub-Zone
+- Rivers Sub-Zone
+- Cross River Sub-Zone
+- Edo Sub-Zone
+
+Only show records and sub-zones that actually exist in the database.
+
+### D. Sub-zonal selection
+
+When the user selects Sub-Zonal:
+
+Display the existing sub-zones.
+
+When a particular sub-zone is clicked, display its executive team and its available chapters.
+
+For example:
+
+South-South → Edo Sub-Zone.
+
+Display only the executive records associated with Edo Sub-Zone and the chapters belonging to it.
+
+### E. Chapter selection
+
+When the user selects Chapters:
+
+Display the available chapters according to their parent sub-zones and zones.
+
+Examples might include Footprint, PTA and other actual registered chapters.
+
+These must come from the database, not hardcoded sample data.
+
+When a user clicks a chapter:
+
+- Display the chapter's executive team.
+- Display the appropriate office holders.
+- Provide a **See Members** button.
+
+### F. See Members feature
+
+The See Members button should appear when the user reaches the chapter level.
+
+When clicked, it must retrieve the membership records for that particular chapter from the existing membership database.
+
+It must not retrieve unrelated members from other chapters.
+
+Only show appropriate public member information.
+
+Do not expose private membership information such as passwords, authentication hashes or confidential account information.
+
+### G. Visual presentation
+
+The leadership gallery must be compact and responsive.
+
+Do not use unnecessarily large cards.
+
+Use a compact grid/list layout with:
+
+- Small profile image.
+- Name.
+- Position / office.
+- Relevant hierarchy.
+- A way to open more information.
+
+Users should be able to scroll through many executive profiles.
+
+Clicking a profile should display more appropriate information without exposing private data.
+
+The hierarchy headings must also be clickable.
+
+Clicking a heading should open the records beneath that hierarchy.
+
+For example:
+
+Zonal → South-South → Edo Sub-Zone → Footprint Chapter → See Members.
+
+This must work dynamically based on actual database relationships.
+
+### H. Correct database relationships
+
+Inspect the existing ministry records and their fields.
+
+Use the correct relationship between:
+
+- Leadership level.
+- Zone.
+- Sub-zone.
+- Chapter.
+- Position.
+- Name.
+- Session.
+- Profile image.
+
+Normalize inconsistent naming where necessary without destroying existing records.
+
+Do not confuse the words Zone, Sub-Zone and Chapter.
+
+Ensure filtering is case-insensitive where appropriate and handles inconsistent whitespace safely.
+
+---
+
+# 10. MINISTRY POSITIONS AND DESCRIPTIONS — AUTOMATIC INITIAL DATA GENERATION
+
+There is an existing ministerial statement / leadership statement file containing a list of ministry offices and descriptions.
+
+The user will provide that file.
+
+You must inspect it carefully.
+
+It contains offices such as:
+
+- President.
+- Vice President I.
+- Vice President II.
+- General Secretary.
+- Election Chairman / Electoral Committee Chairman.
+- Product Coordinator.
+- Assistant Coordinator.
+- CAC-related offices.
+- Other ministerial and leadership offices.
+
+The exact office names and descriptions must be taken from the supplied statement file.
+
+Do not invent office descriptions or omit entries.
+
+### Required automation
+
+Create a Google Apps Script function that can be copied into the existing Apps Script project and run.
+
+The function must automatically populate the existing Ministries spreadsheet with the office names and descriptions from the supplied ministerial statement.
+
+The intended outcome is to avoid manually entering every position through the administrator dashboard.
+
+The function should:
+
+1. Read the approved office and description dataset.
+2. Locate or create the correct Ministries sheet using the existing catalog structure.
+3. Check existing records to avoid accidental duplicates.
+4. Insert the office names and descriptions.
+5. Preserve the correct field names and spreadsheet headers.
+6. Be safe to run again without duplicating existing records.
+7. Return a useful execution summary.
+
+The administrator dashboard must also have a Ministry section that allows authorized administrators to:
+
+- Add positions.
+- Enter the position name.
+- Enter the position description.
+- Edit existing position descriptions.
+- Manage the available ministry positions.
+
+The public ministry/leadership page should obtain its data dynamically from this database.
+
+The automation should be delivered as a clearly documented Apps Script function.
+
+---
+
+# 11. EVENT MANAGEMENT AND STATUS SYSTEM
+
+The existing event system has an important problem.
+
+Event decisions made in the administrator dashboard are not properly reflected on the public events page.
+
+This must be corrected.
+
+### Existing administrator event decisions
+
+The admin event table allows decisions such as:
+
+- Active.
+- Cancelled.
+- Suspended.
+- On Hold.
+
+There may be additional statuses in the existing implementation.
+
+Inspect the actual status options before changing them.
+
+### Important rule: status and date are independent
+
+A status decision must not require a new event date.
+
+For example:
+
+An event is scheduled for 15 December 2026.
+
+The administrator changes its status to Cancelled.
+
+The event must remain scheduled for 15 December 2026.
+
+The date must not be erased or changed.
+
+The status must be stored independently.
+
+The same applies to:
+
+- Suspended.
+- On Hold.
+- Other supported decisions.
+
+Do not force the administrator to select a new date just to cancel, suspend or place an event on hold.
+
+### Public events page
+
+The public events page must retrieve the latest status from the backend.
+
+When an event is displayed, visitors should see:
+
+- Event title.
+- Original event date.
+- Description.
+- Host.
+- Event status.
+
+For example:
+
+**CASOR National Convention**
+
+Scheduled date: 15 December 2026.
+
+Status: CANCELLED.
+
+The event should remain visible where appropriate, but the status must be unmistakable.
+
+Do not make cancelled or suspended events look like active upcoming events.
+
+### Approver button
+
+The button that displays the event approvers must not be misleading.
+
+When an event is cancelled or suspended:
+
+- Hide or disable the approver button.
+- Do not allow visitors to interpret the event as an active approval opportunity.
+
+Use `display: none` where appropriate.
+
+The public page must continue displaying the event's actual status.
+
+An On Hold event must also be clearly distinguished from an active event. Inspect the existing approval rules and prevent misleading approval interactions.
+
+### Administrator approval workflow
+
+Preserve the established approval restrictions.
+
+Only signed-in authorized administrators can approve events through the admin dashboard.
+
+The public events page may display:
+
+- Approval count.
+- Names of approvers.
+- Designations of approvers.
+
+It must not provide the ability to approve events.
+
+### Notifications
+
+Preserve existing event notification functionality.
+
+Ensure email notifications are not allowed to break the successful saving of an event.
+
+If an event is saved but email notification fails, report that accurately.
+
+---
+
+# 12. PUBLIC INDEX PAGE — DEVELOPER PROFILE
+
+Add a developer profile section at the bottom of the public homepage (`index.html`).
+
+This should be a professional, attractive and relatively small profile section.
+
+It should include:
+
+- Developer photograph.
+- Developer's name.
+- Developer designation, such as Website Developer.
+- Optional short professional description.
+
+The profile must appear near the bottom of the public index page, preferably above the footer.
+
+It should look professional and fit the existing website design.
+
+### Administrator control
+
+The main administrator dashboard must include a control for:
+
+- Showing the developer profile.
+- Hiding the developer profile.
+
+The administrator should be able to control its visibility.
+
+### Developer-exclusive editing permission
+
+This is a separate privilege.
+
+The developer profile must not be editable by ordinary administrators merely because they can manage other homepage content.
+
+If someone attempts to edit developer information, the system must request a special developer access code.
+
+The developer alone should know this code.
+
+The code should be registered securely in Google Apps Script Script Properties.
+
+Suggested property name:
+
+`CASOR_DEVELOPER_ACCESS_HASH`
+
+Use secure server-side verification.
+
+Do not place the actual code in HTML, JavaScript, public API responses or browser storage.
+
+Prefer storing a salted hash or another appropriately protected representation rather than the raw secret.
+
+The developer should be able to use this special authorization to:
+
+- Change the developer's photograph.
+- Change the developer's name.
+- Change the designation.
+- Update the short description.
+- Save the profile.
+
+The main administrator should be able to hide or show the profile without receiving unrestricted permission to edit the developer's private profile information.
+
+Do not confuse visibility control with developer-exclusive editing rights.
+
+---
+
+# 13. WEBSITE LOGO — GLOBAL REPAIR
+
+The CASOR logo is currently not loading correctly across the website.
+
+This needs a proper global solution.
+
+The logo should be retrieved from the existing database or the existing configured logo source.
+
+Inspect the existing logo storage implementation and determine why pages are not loading it.
+
+All relevant HTML pages must display the correct logo.
+
+This includes:
+
+- Public homepage.
+- Ministries.
+- Events.
+- Membership.
+- About.
+- Books.
+- Student registration.
+- Member account.
+- Executive entry.
+- Administrator dashboard, where applicable.
+
+Do not hardcode a different logo in each page.
+
+Use a shared logo-loading strategy.
+
+Ensure:
+
+1. The logo source is retrieved correctly.
+2. The correct URL is returned.
+3. The image is displayed without broken links.
+4. A reasonable fallback is available.
+5. Existing hosted assets are preserved.
+6. The same logo appears consistently throughout the platform.
+
+Do not delete or rename the existing `images/` directory.
+
+---
+
+# 14. PUBLIC HOMEPAGE MEMBERSHIP COUNTER
+
+The public homepage displays the total number of CASOR members.
+
+The count must be connected to the actual membership database.
+
+There is an existing display formula/threshold concept that must be preserved.
+
+The requirement is:
+
+- If registered membership is below the configured threshold, retain the manually configured displayed number.
+- When registered membership exceeds that threshold, the displayed figure should begin updating according to the existing counter logic.
+
+The administrator should now be able to control the relevant threshold or baseline value from the main administrator dashboard.
+
+For example, the administrator should be able to increase or decrease the configured value without editing HTML or Apps Script code manually.
+
+### Implementation requirements
+
+Inspect the previous counter implementation to establish its exact formula.
+
+Do not invent a new counting formula.
+
+Provide an administrator setting for the threshold/baseline.
+
+Ensure the count uses actual registered membership records.
+
+Avoid counting duplicate records or unrelated student/executive submissions.
+
+Document exactly how the configured baseline and actual registration count interact.
+
+---
+
+# 15. EVENTS PAGE — UPCOMING AND PREVIOUS EVENT DESIGN
+
+The Upcoming and Previous event labels currently have a visibility problem.
+
+Their text appears white and is difficult to read against the background.
+
+Improve their visual contrast.
+
+Use clear, readable colors and appropriate background treatments.
+
+Ensure:
+
+- Upcoming events are immediately distinguishable.
+- Previous events are immediately distinguishable.
+- Cancelled events have their own visible status.
+- Suspended events have their own visible status.
+- On Hold events have their own visible status.
+
+The text must be readable on mobile and desktop.
+
+Do not rely on white text against a light background.
+
+Maintain a consistent design language across the site.
+
+---
+
+# 16. FORM LOADING INDICATORS
+
+All forms that submit data to the backend must have proper loading indicators.
+
+This includes:
+
+- Membership registration.
+- Student registration.
+- Executive entry.
+- Event submission.
+- Administrator sign-in.
+- Administrator activation.
+- Password reset.
+- Developer profile updates.
+- Ministry record creation.
+- Ministry record updates.
+- Other administrative forms.
+
+When a user submits a form:
+
+1. Show a spinner or loading indicator.
+2. Display a clear message such as "Submitting, please wait..."
+3. Disable the submit button.
+4. Prevent duplicate submissions.
+5. Wait for the actual backend response.
+6. Show a success or error message.
+7. Restore the button when processing ends.
+
+Do not leave a form permanently loading if a request fails.
+
+Use `try/catch/finally` appropriately.
+
+---
+
+# 17. MASTER ADMINISTRATOR DASHBOARD
+
+The main administrator dashboard must remain the central control point.
+
+It must provide access to the existing catalog modules and the newly requested controls.
+
+Ensure the dashboard has appropriate sections for:
+
+- Ministries.
+- Programs / Events.
+- Books.
+- About.
+- Membership.
+- Students.
+- Designated Officers.
+- Settings.
+- Developer profile visibility.
+- Membership counter settings.
+- Executive entry portal settings.
+- Event submission settings.
+- Ministry position management.
+
+Ensure that administrator settings actually persist to the backend.
+
+Do not build controls that merely change a frontend label without saving the corresponding setting.
+
+Where an operation is restricted, enforce the restriction on the backend, not only by hiding buttons.
+
+---
+
+# 18. GUEST PASSPORT / CALL CREATION ISSUE
+
+There is also a previously reported problem involving an attempt to create a call for guest passport, which produced an error/message indicating that it may not be possible.
+
+This issue must not be forgotten.
+
+Inspect the earlier project discussion, supplied screenshots and the relevant files to establish exactly what the feature is supposed to do.
+
+Determine:
+
+- Which page or form creates the call.
+- Which backend action handles it.
+- What the error message actually means.
+- Whether the failure is frontend validation, an incorrect API action, database configuration or a backend authorization problem.
+
+Fix the underlying problem without inventing a different workflow.
+
+If the original screenshot or exact error is not available in the supplied files, explicitly request it rather than guessing.
+
+---
+
+# 19. EXISTING MEMBERSHIP AND ACCOUNT FEATURES
+
+Preserve the existing member account system.
+
+The `account.html` page is separate from the administrator dashboard.
+
+Ordinary members must be able to use their own account workflow without gaining administrator permissions.
+
+The membership application system must continue storing membership information in the correct database.
+
+The public homepage membership indicator must remain display-only.
+
+The Events navigation link should open the public Events page.
+
+Do not convert a public membership indicator into an administrator action.
+
+Preserve existing member registration and account authentication.
+
+---
+
+# 20. SECURITY AND DATA INTEGRITY
+
+Security is critical because this platform manages leadership, members and administrators.
+
+Required protections:
+
+- Passwords must never be stored in plaintext.
+- Activation codes must expire.
+- Verification codes must expire.
+- Privileged actions must require valid authorization.
+- Developer access codes must be verified server-side.
+- Public visitors must not be able to edit administrator records.
+- Public visitors must not be able to approve events.
+- Ordinary members must not gain administrator permissions.
+- Do not expose confidential membership information.
+- Do not expose Script Properties.
+- Validate and sanitize incoming data.
+- Restrict uploads to supported file types and sizes.
+- Prevent duplicate submissions.
+- Apply login and verification rate limits.
+- Record important administrator actions in audit logs.
+- Restrict Apps Script editor access to trusted maintainers.
+
+Never reintroduce the insecure legacy privileged API-key fallback removed in the hardened implementation.
+
+Keep all role and permission checks in the backend.
+
+---
+
+# 21. IMPLEMENTATION ORDER
+
+Work systematically in the following order.
+
+### Phase 1 — Project inspection
+
+- Extract all supplied ZIP files.
+- Compare project versions.
+- Identify the latest working `Code.gs`.
+- Identify the latest working HTML files.
+- Inspect the Apps Script API actions.
+- Inspect spreadsheet structures and field mappings.
+- Inspect existing Script Properties references.
+- Identify duplicate or conflicting implementations.
+- Create a baseline inventory of existing features.
+
+### Phase 2 — Critical repairs
+
+Fix:
+
+1. Administrator forgot-password email authorization.
+2. Administrator sign-in and activation issues.
+3. Guest passport/call creation issue, once the exact workflow is identified.
+4. Logo loading.
+5. Event status persistence and public display.
+6. Form loading indicators.
+
+### Phase 3 — Leadership and ministries
+
+Implement:
+
+1. National default display.
+2. Zonal selection.
+3. Zone-specific executive display.
+4. Sub-zonal navigation.
+5. Chapter navigation.
+6. Chapter executive gallery.
+7. Chapter-specific See Members functionality.
+8. Compact responsive leadership cards.
+9. Dynamic filtering using the actual database.
+
+### Phase 4 — Ministry data automation
+
+- Inspect the ministerial statement file.
+- Extract all office names and descriptions.
+- Generate the Apps Script initialization function.
+- Populate the correct Ministries spreadsheet.
+- Add ministry position and description management to the admin dashboard.
+
+### Phase 5 — Executive and student portals
+
+- Preserve the independent executive entry portal.
+- Repair its backend connection.
+- Preserve member/student submissions.
+- Implement the main administrator's portal controls.
+- Implement independent event-submission permissions.
+
+### Phase 6 — Developer profile
+
+- Create the public homepage developer profile.
+- Add visibility control to the admin dashboard.
+- Implement developer-exclusive authorization.
+- Implement secure profile updates.
+
+### Phase 7 — Homepage and event improvements
+
+- Repair the membership counter.
+- Add administrator counter controls.
+- Improve Upcoming/Previous labels.
+- Ensure every event status is visible.
+- Improve public page presentation.
+
+### Phase 8 — Testing and packaging
+
+Test the complete project and produce the final ZIP.
+
+---
+
+# 22. REQUIRED TESTING
+
+Do not stop after generating code.
+
+Perform syntax and integration testing.
+
+### Authentication
+- Primary administrator can sign in.
+- Designated administrator activation works.
+- Invalid activation codes are rejected.
+- Forgot password sends verification email.
+- Expired verification codes are rejected.
+- Password reset works.
+- Unauthorized users cannot access privileged actions.
+
+### Executive portal
+- Portal enabled: submission works.
+- Portal disabled: submission is rejected.
+- Event submission enabled: submission works.
+- Event submission disabled: submission is rejected.
+- Executive records are saved to Ministries.
+
+### Leadership
+- National loads by default.
+- Zonal selection displays available zones.
+- Clicking a zone displays its executives and sub-zones.
+- Clicking a sub-zone displays its executives and chapters.
+- Clicking a chapter displays its executives.
+- See Members displays only that chapter's members.
+- Empty hierarchy levels are handled properly.
+
+### Ministries
+- Office data imports correctly.
+- Descriptions are preserved.
+- Duplicate records are not created by repeated initialization.
+- Administrator can add and edit positions.
+
+### Events
+- Active status displays correctly.
+- Cancelled status displays correctly.
+- Suspended status displays correctly.
+- On Hold status displays correctly.
+- Dates remain unchanged when status changes.
+- Approver controls are hidden or disabled when required.
+- Public visitors cannot approve events.
+
+### Developer profile
+- Profile displays at the bottom of the homepage.
+- Administrator can hide and show it.
+- Ordinary administrators cannot edit it without developer authorization.
+- Developer code is never exposed publicly.
+- Authorized developer updates work.
+
+### Homepage and branding
+- Logo loads across all relevant pages.
+- Membership counter follows its configured formula.
+- Administrator can update the counter threshold.
+- Event labels have readable contrast.
+
+### General
+- All forms show loading indicators.
+- No duplicate submissions.
+- Error messages are understandable.
+- No broken navigation links.
+- No missing images.
+- No browser JavaScript errors.
+- No accidental data loss.
+
+If a test requires access to the live Google account, Apps Script authorization or deployment, explain that it requires the owner's action. Do not claim that an untested live integration has been verified.
+
+---
+
+# 23. REQUIRED FINAL DELIVERABLES
+
+When implementation is complete, provide:
+
+### A. Complete project ZIP
+
+Produce one complete downloadable archive containing all required project files.
+
+It should include:
+
+- All public HTML files.
+- Administrator dashboard.
+- Apps Script backend.
+- CSS.
+- JavaScript.
+- Supporting assets.
+- Updated documentation.
+- Any required initialization or migration scripts.
+
+Do not omit files simply because they were not modified.
+
+### B. Apps Script instructions
+
+Provide:
+
+- Which `Code.gs` version to use.
+- Which functions to run.
+- Which Script Properties must already exist.
+- Which authorization permissions are required.
+- How to deploy the updated web application.
+- How to preserve the existing deployment URL.
+
+### C. Spreadsheet instructions
+
+Explain:
+
+- Which sheets are created.
+- Which sheets are updated.
+- Which sheets remain untouched.
+- How ministry positions are populated.
+- How the hierarchy fields are used.
+
+### D. Changelog
+
+List every major modification.
+
+Distinguish between:
+
+- Completed.
+- Tested.
+- Requires Google authorization.
+- Requires live deployment verification.
+- Not implemented because information is missing.
+
+### E. Final testing report
+
+Provide a clear checklist of the features tested and their results.
+
+---
+
+# 24. IMPORTANT FILES THE OWNER MAY SUPPLY
+
+The owner may provide additional source files, screenshots, scripts or documents.
+
+Pay particular attention to:
+
+1. The ministerial statement / ministry offices file.
+2. The latest CASOR project ZIP.
+3. The current Apps Script backend.
+4. The current administrator dashboard.
+5. The executive entry HTML file.
+6. Screenshots of errors.
+7. Any additional leadership or membership documents.
+
+When the ministerial statement is provided, extract the actual office names and descriptions from it.
+
+Do not substitute invented content.
+
+If the project archive and separately supplied files conflict, inspect both and determine which is the latest authoritative source.
+
+---
+
+# 25. FINAL INSTRUCTION TO THE DEVELOPMENT ASSISTANT
+
+I am not asking you to merely explain how these features could be developed.
+
+I want you to continue developing the actual CASOR Nigeria platform.
+
+First inspect the supplied files and establish exactly where the project currently stands.
+
+Then implement the requested features carefully, keeping the existing architecture, data, permissions and integrations intact.
+
+Do not rush into replacing files without understanding their existing functions.
+
+Do not silently omit requirements.
+
+Do not give me a project that looks finished but has buttons that do not work or forms that do not save data.
+
+Where Google Apps Script authorization is required, provide the exact instructions.
+
+Where an external deployment test is required, state that honestly.
+
+The final product must be a coherent, functioning platform, not a collection of disconnected HTML pages.
+
+**The most important priorities are:**
+
+1. Preserve the existing CASOR project.
+2. Repair authentication and email verification.
+3. Implement the full National → Zone → Sub-Zone → Chapter leadership hierarchy.
+4. Connect chapter executives and members to their correct database records.
+5. Preserve the independent Executive Entry Portal.
+6. Implement the ministry office initialization script.
+7. Correct the event status system.
+8. Implement the developer-exclusive profile.
+9. Repair global logo loading.
+10. Implement the administrator-controlled membership counter.
+11. Improve the visual design and loading indicators.
+12. Test and deliver the complete project ZIP.
+
+Treat this document as the controlling development specification for the continuation of the CASOR Nigeria Digital Platform.
+
+Begin by inspecting the uploaded files, identifying the authoritative project version and preparing a feature-by-feature implementation plan. Then proceed with the actual development.

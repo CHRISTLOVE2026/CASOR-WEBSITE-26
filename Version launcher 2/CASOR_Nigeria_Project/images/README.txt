@@ -1,0 +1,1 @@
+Offline default CASOR logo asset: casor-logo.jpg. The supplied homepage reference emblem has been cropped into this file. Keep this filename and path so the site logo and hero background load while offline. When online, publicSettings.logoUrl overrides it if an administrator has uploaded a site logo.
